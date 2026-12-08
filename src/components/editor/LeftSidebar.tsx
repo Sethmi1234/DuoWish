@@ -37,7 +37,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import type { CardTemplate } from '@/types/template';
+import type { CardTemplate, TemplateCategory } from '@/types/template';
 import type { CanvasElement, ShapeType } from '@/types/card';
 import { cn } from '@/lib/utils';
 
@@ -113,6 +113,7 @@ export function LeftSidebar() {
   } = useEditorStore();
 
   const [activeTab, setActiveTab] = useState<LeftTab>('stickers');
+  const [templateCat, setTemplateCat] = useState<TemplateCategory | 'all'>('all');
   const [stickerCat, setStickerCat] = useState<StickerCategory | 'all'>('all');
   const [stickerSearch, setStickerSearch] = useState('');
   const [pendingTemplate, setPendingTemplate] = useState<CardTemplate | null>(
@@ -310,6 +311,34 @@ export function LeftSidebar() {
                 </p>
               </div>
               <div className="space-y-3">
+                <div className="flex flex-wrap gap-1">
+                  {(
+                    [
+                      { id: 'all', label: 'All' },
+                      { id: 'romantic', label: 'Romantic' },
+                      { id: 'cute', label: 'Cute' },
+                      { id: 'minimal', label: 'Minimal' },
+                      { id: 'traditional', label: 'Traditional' },
+                      { id: 'funny', label: 'Funny' },
+                      { id: 'photo', label: 'Photo' },
+                    ] as const
+                  ).map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setTemplateCat(cat.id)}
+                      className={cn(
+                        'rounded-full px-2.5 py-1 text-[10px] font-medium transition-colors',
+                        templateCat === cat.id
+                          ? 'bg-burgundy text-cream'
+                          : 'bg-cream-dark text-charcoal-muted hover:text-charcoal'
+                      )}
+                    >
+                      {cat.label}
+                    </button>
+                  ))}
+                </div>
+
                 <button
                   type="button"
                   onClick={() => setPendingTemplate(BLANK_CANVAS_TEMPLATE)}
@@ -329,7 +358,10 @@ export function LeftSidebar() {
                 </button>
 
                 <div className="grid grid-cols-2 gap-2.5">
-                  {CHRISTMAS_TEMPLATES.map((tpl) => {
+                  {CHRISTMAS_TEMPLATES.filter(
+                    (tpl) =>
+                      templateCat === 'all' || tpl.category === templateCat
+                  ).map((tpl) => {
                     const previewElements: CanvasElement[] =
                       tpl.frontElements.map((el, idx) => ({
                         ...el,
