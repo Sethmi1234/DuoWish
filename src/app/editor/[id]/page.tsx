@@ -36,7 +36,7 @@ export default function CardEditorPage() {
         setIsOwner(Boolean(data.isOwner));
         setLiveblocksConfigured(Boolean(data.liveblocksConfigured));
       } catch {
-        setError('Unable to connect to CardTogether server.');
+        setError('Unable to connect to DuoWish server.');
       } finally {
         setLoading(false);
       }

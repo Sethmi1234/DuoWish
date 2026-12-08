@@ -119,7 +119,7 @@ export async function POST(req: Request) {
       liningColor: '#D6AD65',
       waxSealText: 'LOVE',
       recipientName: 'To My Favorite Person',
-      senderNames: session.user.name || 'CardTogether',
+      senderNames: session.user.name || 'DuoWish',
       ...(template?.defaultCoupleFeatures?.envelope ?? {}),
     };
 

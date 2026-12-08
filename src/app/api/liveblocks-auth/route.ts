@@ -1,16 +1,12 @@
 import { NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import { auth } from '@/lib/auth/auth';
 import { connectDB } from '@/lib/db/mongodb';
-import { assertCardAccess } from '@/lib/db/cardAccess';
+import { Card } from '@/lib/db/models/Card';
 import { getLiveblocksClient } from '@/lib/liveblocks/server';
 
 export async function POST(req: Request) {
   try {
-    const session = await auth();
-    if (!session?.user?.id) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
     const liveblocks = getLiveblocksClient();
     if (!liveblocks) {
       return NextResponse.json(
@@ -22,7 +18,16 @@ export async function POST(req: Request) {
       );
     }
 
-    const body = await req.json().catch(() => ({}));
+    const [session, body] = await Promise.all([
+      auth(),
+      req.json().catch(() => ({})),
+      connectDB(),
+    ]);
+
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const room = typeof body?.room === 'string' ? body.room : '';
     if (!room.startsWith('card:')) {
       return NextResponse.json(
@@ -32,17 +37,41 @@ export async function POST(req: Request) {
     }
 
     const cardId = room.replace('card:', '');
-    await connectDB();
+    if (
+      !mongoose.Types.ObjectId.isValid(cardId) ||
+      !mongoose.Types.ObjectId.isValid(session.user.id)
+    ) {
+      return NextResponse.json(
+        { error: 'Forbidden: invalid card or user identifier' },
+        { status: 403 }
+      );
+    }
 
-    const access = await assertCardAccess(cardId, session.user.id);
-    if (!access) {
+    const card = await Card.findById(cardId)
+      .select('ownerId collaboratorIds')
+      .lean();
+
+    if (!card) {
+      return NextResponse.json(
+        { error: 'Forbidden: card not found' },
+        { status: 403 }
+      );
+    }
+
+    const userId = session.user.id;
+    const isOwner = card.ownerId.toString() === userId;
+    const isCollaborator = card.collaboratorIds.some(
+      (cid) => cid.toString() === userId
+    );
+
+    if (!isOwner && !isCollaborator) {
       return NextResponse.json(
         { error: 'Forbidden: you do not have access to this card room' },
         { status: 403 }
       );
     }
 
-    const lbSession = liveblocks.prepareSession(session.user.id, {
+    const lbSession = liveblocks.prepareSession(userId, {
       userInfo: {
         name: session.user.name || 'Partner',
         email: session.user.email || '',

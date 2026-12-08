@@ -4,7 +4,7 @@ import {
   Lock,
   ImagePlus,
   Download,
-  HeartHandshake,
+  Pencil,
 } from 'lucide-react';
 
 const FEATURES = [
@@ -15,28 +15,28 @@ const FEATURES = [
       'See live partner cursors, active selection outlines, and instant updates powered by Liveblocks without overwriting each other.',
   },
   {
+    icon: Pencil,
+    title: 'Freehand Draw & DIY Kit',
+    description:
+      'Sketch hearts, borders, and handwritten notes together using Pen, Pencil, Marker, Highlighter, and 14 festive shapes.',
+  },
+  {
     icon: Lock,
     title: 'Secret Wax-Seal Message',
     description:
-      'Tuck away a hidden love note that opens only when your recipient breaks the digital wax seal.',
+      'Tuck away a hidden love note that opens with a romantic reveal only when your recipient breaks the digital wax seal.',
   },
   {
     icon: Mail,
-    title: 'Interactive Digital Envelope',
+    title: 'Interactive Velvet Envelope',
     description:
-      'Present your finished card inside a custom-lined envelope with gold foil accents and personalized recipient addressing.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Couple Memories & Wishes',
-    description:
-      'Collect favorite snapshots and individual promises from both partners and place them right onto your inside spread.',
+      'Present your finished card inside a custom-lined crimson envelope with personalized addressing and wax seal initials.',
   },
   {
     icon: ImagePlus,
-    title: 'Personal Photo Uploads',
+    title: 'Couple Photos & Memories',
     description:
-      'Upload high-resolution photos, pair them with Polaroid frames, and arrange botanical Christmas illustrations effortlessly.',
+      'Upload shared photographs into angled Polaroid frames and collect individual wishes right onto your inside spread.',
   },
   {
     icon: Download,
@@ -48,21 +48,18 @@ const FEATURES = [
 
 export function FeaturesShowcase() {
   return (
-    <section
-      id="features"
-      className="border-t border-border/70 bg-white py-20 sm:py-24"
-    >
+    <section id="features" className="cozy-velvet-section py-20 sm:py-24 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-burgundy">
-            Designed For Togetherness
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+            Designed For Romance
           </p>
-          <h2 className="font-serif text-3xl font-semibold text-charcoal sm:text-4xl">
+          <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-white">
             Everything You Need For Heartfelt Gifting
           </h2>
-          <p className="text-sm sm:text-base text-charcoal-muted">
-            Built with a studio-grade canvas editor and intimate keepsake
-            features—ready for Christmas today and every celebration ahead.
+          <p className="text-sm sm:text-base text-white/75">
+            Built with a modern creative studio and intimate keepsake
+            features—for Christmas today and every celebration ahead.
           </p>
         </div>
 
@@ -72,15 +69,15 @@ export function FeaturesShowcase() {
             return (
               <div
                 key={feat.title}
-                className="rounded-2xl border border-border/80 bg-cream/40 p-6 transition-all duration-200 hover:border-gold/60 hover:bg-cream"
+                className="rounded-2xl border border-gold/20 bg-white/[0.06] p-6 shadow-card backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/50 hover:bg-white/[0.1]"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-burgundy text-gold shadow-sm">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-burgundy to-burgundy-deep text-gold ring-1 ring-gold/30 shadow-sm">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 font-serif text-lg font-semibold text-charcoal">
+                <h3 className="mt-4 font-serif text-2xl font-semibold text-white">
                   {feat.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">
+                <p className="mt-2 text-sm leading-relaxed text-white/75">
                   {feat.description}
                 </p>
               </div>

@@ -93,10 +93,10 @@ export default function ProfilePage() {
     <DashboardShell>
       <div className="max-w-2xl space-y-6">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-charcoal">
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-white">
             Your Profile
           </h1>
-          <p className="text-sm text-charcoal-muted mt-1">
+          <p className="text-sm text-white/75 mt-1">
             Customize how your name, avatar, and live cursor appear to your
             partner inside collaboration rooms.
           </p>

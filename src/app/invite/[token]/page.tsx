@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/shared/BrandLogo';
+import { SnowfallOverlay } from '@/components/shared/SnowfallOverlay';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
@@ -82,18 +83,24 @@ export default function InviteAcceptPage() {
   const callbackUrl = `/invite/${token}`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream">
-      <header className="p-6 flex items-center justify-between max-w-5xl w-full mx-auto">
-        <BrandLogo href="/" />
+    <div className="relative min-h-screen flex flex-col velvet-crimson-bg text-white overflow-hidden">
+      <SnowfallOverlay density="festive" tone="light" />
+
+      <header className="relative z-10 p-6 flex items-center justify-between max-w-5xl w-full mx-auto">
+        <BrandLogo href="/" dark />
         <Link href="/dashboard">
-          <Button variant="ghost" size="sm">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-white/85 hover:bg-white/10 hover:text-white rounded-full"
+          >
             Dashboard
           </Button>
         </Link>
       </header>
 
-      <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-lg rounded-3xl border border-border bg-white p-8 sm:p-10 text-center shadow-card space-y-6">
+      <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-lg rounded-3xl border border-gold/30 bg-white/95 p-8 sm:p-10 text-center text-charcoal shadow-card backdrop-blur space-y-6">
           {/* Wax Seal Icon */}
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full wax-seal-gradient text-gold">
             <Heart className="h-7 w-7 fill-gold" />
@@ -109,7 +116,7 @@ export default function InviteAcceptPage() {
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
                 <AlertCircle className="h-6 w-6" />
               </div>
-              <h1 className="font-serif text-2xl font-semibold text-charcoal">
+              <h1 className="font-serif text-3xl font-semibold text-charcoal">
                 Invitation Unavailable
               </h1>
               <p className="text-sm text-charcoal-muted">
@@ -126,7 +133,7 @@ export default function InviteAcceptPage() {
               <Badge variant="outline" className="uppercase">
                 {invite.status}
               </Badge>
-              <h1 className="font-serif text-2xl font-semibold text-charcoal">
+              <h1 className="font-serif text-3xl font-semibold text-charcoal">
                 This Invitation Has{' '}
                 {invite.status === 'revoked'
                   ? 'Been Revoked'
@@ -136,7 +143,7 @@ export default function InviteAcceptPage() {
               </h1>
               <p className="text-sm text-charcoal-muted">
                 Ask {invite.hostName} to generate a fresh invitation link from
-                inside the CardTogether editor.
+                inside the DuoWish editor.
               </p>
               <Link href="/dashboard">
                 <Button className="rounded-full">Go to Dashboard</Button>
@@ -150,17 +157,17 @@ export default function InviteAcceptPage() {
               </Badge>
 
               <div className="space-y-2">
-                <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">
+                <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
                   {invite.hostName} invited you to co-create
                 </h1>
-                <p className="font-serif text-xl italic text-burgundy">
+                <p className="font-serif text-2xl italic text-burgundy">
                   “{invite.cardTitle}”
                 </p>
               </div>
 
               <p className="text-sm text-charcoal-muted leading-relaxed">
-                Join the live design studio to add your own photos, personal
-                wishes, stickers, and secret notes in real time.
+                Join the live design studio to add your own photos, drawings,
+                personal wishes, and secret notes in real time.
               </p>
 
               {authStatus === 'loading' ? (
