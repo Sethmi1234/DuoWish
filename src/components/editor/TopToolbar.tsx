@@ -16,12 +16,15 @@ import {
   WifiOff,
   SlidersHorizontal,
   PanelLeft,
+  MessageCircle,
 } from 'lucide-react';
 import { useEditorStore } from './EditorStoreContext';
+import { VideoCallButton } from './call/VideoCallButton';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { getInitials } from '@/lib/utils';
+import { cn, getInitials } from '@/lib/utils';
+import type { CallMode, CallStatus, PartnerCallAlert } from '@/types/call';
 
 interface TopToolbarProps {
   onOpenInvite: () => void;
@@ -29,6 +32,14 @@ interface TopToolbarProps {
   onOpenExport: () => void;
   onToggleLeftMobile?: () => void;
   onToggleRightMobile?: () => void;
+  callStatus: CallStatus;
+  callDurationSec: number;
+  partnerCallAlert: PartnerCallAlert | null;
+  onStartCall: (mode: CallMode) => void;
+  onToggleCallPanel: () => void;
+  chatOpen: boolean;
+  unreadChatCount: number;
+  onToggleChat: () => void;
 }
 
 export function TopToolbar({
@@ -37,6 +48,14 @@ export function TopToolbar({
   onOpenExport,
   onToggleLeftMobile,
   onToggleRightMobile,
+  callStatus,
+  callDurationSec,
+  partnerCallAlert,
+  onStartCall,
+  onToggleCallPanel,
+  chatOpen,
+  unreadChatCount,
+  onToggleChat,
 }: TopToolbarProps) {
   const {
     title,
@@ -221,6 +240,36 @@ export function TopToolbar({
             ))}
           </div>
         )}
+
+        <VideoCallButton
+          status={callStatus}
+          durationSec={callDurationSec}
+          partnerCallAlert={partnerCallAlert}
+          onStartCall={onStartCall}
+          onToggleCallPanel={onToggleCallPanel}
+        />
+
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={onToggleChat}
+          className={cn(
+            'relative rounded-full h-8 px-3 text-xs transition-colors',
+            chatOpen
+              ? 'border-burgundy bg-burgundy/10 text-burgundy'
+              : 'border-burgundy/30 text-charcoal hover:bg-cream-dark'
+          )}
+          title="Toggle studio chat"
+        >
+          <MessageCircle className="h-3.5 w-3.5 text-burgundy" />
+          <span className="hidden md:inline">Chat</span>
+          {unreadChatCount > 0 && (
+            <span className="ml-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-burgundy px-1 text-[10px] font-bold text-white">
+              {unreadChatCount > 9 ? '9+' : unreadChatCount}
+            </span>
+          )}
+        </Button>
 
         <Button
           variant="outline"

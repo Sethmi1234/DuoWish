@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { useSession } from 'next-auth/react';
 import type Konva from 'konva';
 import { AlertTriangle, X, Loader2 } from 'lucide-react';
 import { useEditorStore } from './EditorStoreContext';
@@ -11,6 +12,11 @@ import { RightPropertiesPanel } from './RightPropertiesPanel';
 import { InvitePartnerModal } from './InvitePartnerModal';
 import { CardPreviewModal } from './CardPreviewModal';
 import { ExportModal } from './ExportModal';
+import { VideoCallPanel } from './call/VideoCallPanel';
+import { RoomChatPanel } from './call/RoomChatPanel';
+import { IncomingCallBanner } from './call/IncomingCallOrWaitingState';
+import { useVideoCall } from '@/hooks/useVideoCall';
+import { useRoomChat } from '@/hooks/useRoomChat';
 import {
   buildCardPdfBlob,
   sanitizeFilename,
@@ -44,7 +50,9 @@ function waitForPaint(ms = 160): Promise<void> {
 }
 
 export function EditorWorkspace() {
+  const { data: session } = useSession();
   const {
+    cardId,
     title,
     canvasWidth,
     activePage,
@@ -52,7 +60,10 @@ export function EditorWorkspace() {
     selectedElementId,
     setSelectedElementId,
     coupleFeatures,
+    others,
     liveblocksConfigured,
+    broadcastRoomEvent,
+    subscribeRoomEvent,
     saveNow,
   } = useEditorStore();
 
@@ -63,9 +74,31 @@ export function EditorWorkspace() {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [dismissNotice, setDismissNotice] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
 
   const [mobileLeftOpen, setMobileLeftOpen] = useState(false);
   const [mobileRightOpen, setMobileRightOpen] = useState(false);
+
+  const call = useVideoCall({
+    cardId,
+    currentUser: {
+      id: session?.user?.id || 'local-user',
+      name: session?.user?.name || 'You',
+      avatar: session?.user?.avatarUrl || undefined,
+      color: session?.user?.partnerColor || '#B91C2B',
+    },
+    broadcastRoomEvent,
+    subscribeRoomEvent,
+  });
+
+  const chat = useRoomChat({
+    cardId,
+    isOpen: chatOpen,
+    liveblocksConfigured,
+    currentUserId: session?.user?.id || '',
+    broadcastRoomEvent,
+    subscribeRoomEvent,
+  });
 
   const handleStageReady = useCallback((stage: Konva.Stage | null) => {
     stageRef.current = stage;
@@ -159,6 +192,16 @@ export function EditorWorkspace() {
         onOpenExport={() => setExportOpen(true)}
         onToggleLeftMobile={() => setMobileLeftOpen((v) => !v)}
         onToggleRightMobile={() => setMobileRightOpen((v) => !v)}
+        callStatus={call.status}
+        callDurationSec={call.callDurationSec}
+        partnerCallAlert={call.partnerCallAlert}
+        onStartCall={(mode) => {
+          void call.startCall(mode);
+        }}
+        onToggleCallPanel={() => call.setIsMinimized((v) => !v)}
+        chatOpen={chatOpen}
+        unreadChatCount={chat.unreadCount}
+        onToggleChat={() => setChatOpen((v) => !v)}
       />
 
       {!liveblocksConfigured && !dismissNotice && (
@@ -240,6 +283,81 @@ export function EditorWorkspace() {
         onExportPng={handleExportPng}
         onExportPdf={handleExportPdf}
       />
+
+      {/* Incoming Call Notification Banner */}
+      {call.partnerCallAlert?.active && !call.isActive && (
+        <IncomingCallBanner
+          alert={call.partnerCallAlert}
+          onJoin={(mode) => {
+            void call.startCall(mode);
+          }}
+          onDismiss={call.dismissPartnerCallAlert}
+        />
+      )}
+
+      {/* Floating Audio/Video Call Studio Panel */}
+      {call.isActive && (
+        <VideoCallPanel
+          status={call.status}
+          isMicMuted={call.isMicMuted}
+          isCameraOff={call.isCameraOff}
+          isAudioOnly={call.isAudioOnly}
+          isMinimized={call.isMinimized}
+          callDurationSec={call.callDurationSec}
+          errorMessage={call.errorMessage}
+          permissionIssue={call.permissionIssue}
+          participants={call.participants}
+          canSwitchCamera={call.canSwitchCamera}
+          unreadChatCount={chat.unreadCount}
+          chatOpen={chatOpen}
+          onToggleMic={() => {
+            void call.toggleMic();
+          }}
+          onToggleCamera={() => {
+            void call.toggleCamera();
+          }}
+          onSwitchCamera={() => {
+            void call.switchCamera();
+          }}
+          onToggleAudioOnly={() => {
+            void call.switchToAudioOnly();
+          }}
+          onToggleChat={() => setChatOpen((v) => !v)}
+          onToggleMinimize={() => call.setIsMinimized((v) => !v)}
+          onLeaveCall={() => {
+            void call.leaveCall();
+          }}
+          onReconnect={call.reconnectCall}
+          onSwitchToAudioOnly={() => {
+            void call.switchToAudioOnly();
+          }}
+          onInvitePartner={() => setInviteOpen(true)}
+          onSendNudge={() => {
+            void chat.sendMessage(
+              '❤️ Join me on the DuoWish live call!',
+              'system'
+            );
+            setChatOpen(true);
+          }}
+        />
+      )}
+
+      {/* Live Room Chat Drawer */}
+      {chatOpen && (
+        <RoomChatPanel
+          messages={chat.messages}
+          loading={chat.loading}
+          sending={chat.sending}
+          currentUserId={session?.user?.id || ''}
+          partnerOnline={others.length > 0}
+          isCallActive={call.isActive}
+          onSendMessage={(text) => chat.sendMessage(text, 'text')}
+          onStartCall={(mode) => {
+            void call.startCall(mode);
+          }}
+          onClose={() => setChatOpen(false)}
+        />
+      )}
     </div>
   );
 }
