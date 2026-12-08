@@ -197,7 +197,7 @@ export function IncomingCallBanner({
   onDismiss,
 }: IncomingCallBannerProps) {
   return (
-    <div className="fixed bottom-4 left-4 z-40 flex max-w-sm items-center gap-3 rounded-2xl border border-gold/50 bg-[#2A050A]/95 p-3 text-white shadow-card backdrop-blur-md">
+    <div className="fixed bottom-14 inset-x-3 z-40 flex items-center gap-3 rounded-2xl border border-gold/50 bg-[#2A050A]/95 p-3 text-white shadow-card backdrop-blur-md sm:inset-x-auto sm:bottom-4 sm:left-4 sm:max-w-sm">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-burgundy text-gold shadow-inner">
         {alert.mode === 'audio' ? (
           <Phone className="h-5 w-5 animate-pulse" />

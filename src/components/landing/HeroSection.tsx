@@ -38,7 +38,7 @@ export function HeroSection() {
               Romantic Christmas Edition • Design Live Together
             </div>
 
-            <h1 className="font-serif text-5xl font-semibold tracking-tight text-white sm:text-6xl lg:text-[4.25rem] lg:leading-[1.03]">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-white sm:text-6xl lg:text-[4.25rem] lg:leading-[1.03]">
               Create Something{' '}
               <span className="italic font-normal text-gold">Beautiful</span>,{' '}
               <span className="block sm:inline">Together.</span>
@@ -51,7 +51,7 @@ export function HeroSection() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-              <Link href={session?.user ? '/dashboard' : '/signup'}>
+              <Link href={session?.user ? '/dashboard' : '/signup'} className="w-full sm:w-auto">
                 <Button
                   size="lg"
                   className="w-full sm:w-auto rounded-full px-8 shadow-ruby bg-burgundy hover:bg-burgundy-hover text-white"
@@ -60,7 +60,7 @@ export function HeroSection() {
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <Link href="/templates">
+              <Link href="/templates" className="w-full sm:w-auto">
                 <Button
                   variant="outline"
                   size="lg"
@@ -101,7 +101,7 @@ export function HeroSection() {
               {/* Floating Live Partner Cursors */}
               <div className="pointer-events-none absolute left-2 top-8 sm:-left-4 flex items-center gap-1 animate-float-slow">
                 <MousePointer2 className="h-5 w-5 fill-burgundy text-white drop-shadow" />
-                <span className="rounded-full border border-white/25 bg-burgundy/95 px-3 py-1 text-[11px] font-semibold text-white shadow-card backdrop-blur">
+                <span className="rounded-full border border-white/25 bg-burgundy/95 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold text-white shadow-card backdrop-blur">
                   Claire is designing
                 </span>
               </div>
@@ -111,7 +111,7 @@ export function HeroSection() {
                 style={{ animationDelay: '1.3s' }}
               >
                 <MousePointer2 className="h-5 w-5 fill-gold text-charcoal drop-shadow" />
-                <span className="rounded-full bg-gold px-3 py-1 text-[11px] font-semibold text-charcoal shadow-card">
+                <span className="rounded-full bg-gold px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold text-charcoal shadow-card">
                   Daniel added a wish ♡
                 </span>
               </div>

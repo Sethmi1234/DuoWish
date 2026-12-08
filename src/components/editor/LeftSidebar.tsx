@@ -14,6 +14,7 @@ import {
   Loader2,
   Search,
   Pencil,
+  X,
 } from 'lucide-react';
 import { useEditorStore } from './EditorStoreContext';
 import { CoupleFeaturesPanel } from './CoupleFeaturesPanel';
@@ -102,7 +103,7 @@ interface UploadedPhotoItem {
   height: number;
 }
 
-export function LeftSidebar() {
+export function LeftSidebar({ onClose }: { onClose?: () => void } = {}) {
   const {
     activePage,
     addElement,
@@ -268,9 +269,9 @@ export function LeftSidebar() {
       : '#252525';
 
   return (
-    <div className="flex h-full bg-white border-r border-border">
+    <div className="flex h-full max-w-[92vw] bg-white border-r border-border">
       {/* Vertical Icon Rail */}
-      <div className="w-[68px] shrink-0 border-r border-border bg-cream/60 py-2 flex flex-col items-center gap-1">
+      <div className="w-[60px] sm:w-[68px] shrink-0 overflow-y-auto border-r border-border bg-cream/60 py-2 flex flex-col items-center gap-1 thin-scrollbar">
         {TABS.map((t) => {
           const Icon = t.icon;
           const active = activeTab === t.id;
@@ -283,7 +284,7 @@ export function LeftSidebar() {
                 setIsDrawingMode(t.id === 'draw');
               }}
               className={cn(
-                'flex w-14 flex-col items-center justify-center gap-1 rounded-xl py-2 px-1 text-[10px] font-medium transition-all',
+                'flex w-12 sm:w-14 flex-col items-center justify-center gap-1 rounded-xl py-2 px-1 text-[10px] font-medium transition-all',
                 active
                   ? 'bg-burgundy text-cream shadow-sm'
                   : 'text-charcoal-muted hover:bg-cream-dark hover:text-charcoal'
@@ -297,7 +298,23 @@ export function LeftSidebar() {
       </div>
 
       {/* Panel Drawer */}
-      <ScrollArea className="w-64 sm:w-72 shrink-0 h-full">
+      <div className="flex h-full flex-col w-[calc(92vw-60px)] max-w-[280px] sm:w-72 shrink-0">
+        {onClose && (
+          <div className="flex items-center justify-between border-b border-border px-3 py-2 lg:hidden">
+            <span className="font-serif text-sm font-semibold text-charcoal">
+              {TABS.find((t) => t.id === activeTab)?.label || 'Studio Tools'}
+            </span>
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-lg p-1 text-charcoal-muted hover:bg-cream-dark hover:text-charcoal"
+              aria-label="Close tools drawer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+        <ScrollArea className="flex-1 min-h-0">
         <div className="p-4 space-y-4">
           {/* TEMPLATES */}
           {activeTab === 'templates' && (
@@ -827,6 +844,7 @@ export function LeftSidebar() {
           {activeTab === 'couple' && <CoupleFeaturesPanel />}
         </div>
       </ScrollArea>
+      </div>
 
       {/* Confirm Template Replacement Dialog with Front + Inside Live Preview */}
       <Dialog

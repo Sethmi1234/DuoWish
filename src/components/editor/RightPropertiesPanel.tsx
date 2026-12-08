@@ -17,6 +17,7 @@ import {
   Eye,
   EyeOff,
   Layers,
+  X,
 } from 'lucide-react';
 import { useEditorStore } from './EditorStoreContext';
 import { Button } from '@/components/ui/button';
@@ -51,7 +52,7 @@ const QUICK_SWATCHES = [
   '#FFFFFF',
 ];
 
-export function RightPropertiesPanel() {
+export function RightPropertiesPanel({ onClose }: { onClose?: () => void } = {}) {
   const {
     selectedElement,
     setSelectedElementId,
@@ -68,16 +69,28 @@ export function RightPropertiesPanel() {
   const layersDesc = [...currentElements].reverse();
 
   return (
-    <aside className="w-72 shrink-0 border-l border-border bg-white h-full flex flex-col">
-      <div className="border-b border-border px-4 py-3 flex items-center justify-between">
+    <aside className="w-[86vw] max-w-[300px] sm:w-72 shrink-0 border-l border-border bg-white h-full flex flex-col">
+      <div className="border-b border-border px-4 py-3 flex items-center justify-between gap-2">
         <h3 className="font-serif text-sm font-semibold text-charcoal">
           {selectedElement ? 'Element Properties' : 'Page & Layers'}
         </h3>
-        {selectedElement && (
-          <span className="rounded-full bg-cream-dark px-2 py-0.5 text-[10px] font-medium uppercase text-charcoal-muted">
-            {selectedElement.type}
-          </span>
-        )}
+        <div className="flex items-center gap-1.5">
+          {selectedElement && (
+            <span className="rounded-full bg-cream-dark px-2 py-0.5 text-[10px] font-medium uppercase text-charcoal-muted">
+              {selectedElement.type}
+            </span>
+          )}
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="xl:hidden rounded-lg p-1 text-charcoal-muted hover:bg-cream-dark hover:text-charcoal"
+              aria-label="Close properties panel"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </div>
 
       <ScrollArea className="flex-1">

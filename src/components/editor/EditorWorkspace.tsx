@@ -4,7 +4,16 @@ import { useCallback, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useSession } from 'next-auth/react';
 import type Konva from 'konva';
-import { AlertTriangle, X, Loader2 } from 'lucide-react';
+import {
+  AlertTriangle,
+  X,
+  Loader2,
+  PanelLeft,
+  SlidersHorizontal,
+  Undo2,
+  Redo2,
+  CheckCircle2,
+} from 'lucide-react';
 import { useEditorStore } from './EditorStoreContext';
 import { TopToolbar } from './TopToolbar';
 import { LeftSidebar } from './LeftSidebar';
@@ -64,6 +73,11 @@ export function EditorWorkspace() {
     liveblocksConfigured,
     broadcastRoomEvent,
     subscribeRoomEvent,
+    undo,
+    redo,
+    canUndo,
+    canRedo,
+    saveStatus,
     saveNow,
   } = useEditorStore();
 
@@ -185,7 +199,7 @@ export function EditorWorkspace() {
   }, [capturePageDataUrl, coupleFeatures, saveNow, title]);
 
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden bg-cream">
+    <div className="h-[100dvh] w-full flex flex-col overflow-hidden bg-cream">
       <TopToolbar
         onOpenInvite={() => setInviteOpen(true)}
         onOpenPreview={() => setPreviewOpen(true)}
@@ -240,7 +254,7 @@ export function EditorWorkspace() {
         {mobileLeftOpen && (
           <div className="fixed inset-0 z-40 lg:hidden flex">
             <div className="relative z-10 h-full bg-white shadow-xl flex">
-              <LeftSidebar />
+              <LeftSidebar onClose={() => setMobileLeftOpen(false)} />
             </div>
             <div
               className="flex-1 bg-charcoal/40 backdrop-blur-sm"
@@ -268,10 +282,67 @@ export function EditorWorkspace() {
               onClick={() => setMobileRightOpen(false)}
             />
             <div className="relative z-10 h-full bg-white shadow-xl flex">
-              <RightPropertiesPanel />
+              <RightPropertiesPanel onClose={() => setMobileRightOpen(false)} />
             </div>
           </div>
         )}
+      </div>
+
+      {/* Mobile Bottom Editor Bar */}
+      <div className="z-20 flex sm:hidden shrink-0 items-center justify-between gap-1 border-t border-border bg-white px-2.5 py-1.5 text-xs">
+        <button
+          type="button"
+          onClick={() => setMobileLeftOpen(true)}
+          className="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 px-3 py-1.5 font-semibold text-burgundy"
+        >
+          <PanelLeft className="h-3.5 w-3.5" />
+          Tools
+        </button>
+
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={undo}
+            disabled={!canUndo}
+            aria-label="Undo"
+            className="rounded-full p-1.5 text-charcoal disabled:opacity-35 hover:bg-cream-dark"
+          >
+            <Undo2 className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={redo}
+            disabled={!canRedo}
+            aria-label="Redo"
+            className="rounded-full p-1.5 text-charcoal disabled:opacity-35 hover:bg-cream-dark"
+          >
+            <Redo2 className="h-4 w-4" />
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => void saveNow()}
+          className="inline-flex items-center gap-1 rounded-full bg-cream-dark/80 px-2.5 py-1 text-[11px] font-medium text-charcoal-muted"
+        >
+          {saveStatus === 'saving' ? (
+            <Loader2 className="h-3 w-3 animate-spin text-burgundy" />
+          ) : saveStatus === 'saved' ? (
+            <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+          ) : (
+            <span className="h-2 w-2 rounded-full bg-gold" />
+          )}
+          <span>{saveStatus === 'saving' ? 'Saving' : 'Save'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setMobileRightOpen(true)}
+          className="inline-flex items-center gap-1.5 rounded-full bg-cream-dark px-3 py-1.5 font-semibold text-charcoal"
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5" />
+          Style
+        </button>
       </div>
 
       {/* Modals */}

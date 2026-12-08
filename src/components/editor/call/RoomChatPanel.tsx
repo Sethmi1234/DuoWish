@@ -71,7 +71,7 @@ export function RoomChatPanel({
 
   return (
     <aside
-      className="fixed right-3 top-16 bottom-3 z-30 flex w-[340px] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-2xl border border-gold/35 bg-cream shadow-card"
+      className="fixed inset-x-2 top-16 bottom-2 z-40 flex flex-col overflow-hidden rounded-2xl border border-gold/35 bg-cream shadow-card sm:left-auto sm:right-3 sm:bottom-3 sm:w-[340px]"
       aria-label="Studio chat"
     >
       {/* Velvet Crimson Header */}

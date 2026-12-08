@@ -308,7 +308,7 @@ function DashboardContent() {
           </svg>
 
           {/* Main Grid Content */}
-          <div className="relative z-10 grid items-center gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-12">
+          <div className="relative z-10 grid items-center gap-8 px-4 py-6 sm:px-10 sm:py-10 lg:grid-cols-12">
             {/* Left Column */}
             <div className="space-y-5 text-center lg:col-span-7 lg:text-left">
               <div className="flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
@@ -386,7 +386,7 @@ function DashboardContent() {
 
             {/* Right Column: Layered 3-Piece Romantic Keepsake Collage */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[330px] pt-3 pb-2">
+              <div className="relative w-full max-w-[280px] sm:max-w-[330px] pt-3 pb-2">
                 {/* Back-left tilted velvet envelope card */}
                 <div className="hidden sm:block absolute -left-5 top-6 w-36 -rotate-6 overflow-hidden rounded-2xl border border-gold/35 bg-[#3D070F] p-1.5 shadow-2xl">
                   <img
@@ -492,7 +492,7 @@ function DashboardContent() {
               value={tab}
               onValueChange={(v) => setTab(v as 'all' | 'owned' | 'shared')}
             >
-              <TabsList className="bg-white/10 text-white/75">
+              <TabsList className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex bg-white/10 text-white/75">
                 <TabsTrigger value="all">All ({cards.length})</TabsTrigger>
                 <TabsTrigger value="owned">My Designs ({myCount})</TabsTrigger>
                 <TabsTrigger value="shared">

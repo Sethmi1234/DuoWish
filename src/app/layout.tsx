@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import {
   Plus_Jakarta_Sans,
   Cormorant_Garamond,
@@ -64,6 +64,12 @@ export const metadata: Metadata = {
     'A cozy real-time collaborative Christmas greeting card studio for couples, friends, and loved ones.',
 };
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -74,7 +80,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${cormorant.variable} ${inter.variable} ${playfair.variable} ${greatVibes.variable} ${lora.variable} ${montserrat.variable}`}
     >
-      <body className="min-h-screen bg-cream text-charcoal font-sans antialiased">
+      <body className="min-h-screen overflow-x-hidden bg-cream text-charcoal font-sans antialiased">
         <Providers>
           <SnowfallOverlay
             density="festive"

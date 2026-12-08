@@ -54,7 +54,7 @@ export function FeaturedTemplates() {
                     background={tpl.frontBackground}
                     elements={elements}
                   />
-                  <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-burgundy-velvet/80 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                  <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-burgundy-velvet/80 via-transparent to-transparent p-4 opacity-100 sm:opacity-0 transition-opacity duration-200 sm:group-hover:opacity-100">
                     <Link
                       href={`/templates?use=${tpl.id}`}
                       className="w-full"
