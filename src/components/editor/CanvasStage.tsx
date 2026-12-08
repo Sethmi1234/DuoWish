@@ -28,6 +28,7 @@ import {
 import { useEditorStore } from './EditorStoreContext';
 import { CanvasElementNode } from './CanvasElementNode';
 import { LiveCursorsOverlay } from './LiveCursorsOverlay';
+import { FairyLights } from '@/components/shared/FestiveEffects';
 import { cn } from '@/lib/utils';
 
 interface ActiveStroke {
@@ -498,11 +499,13 @@ export function CanvasStage({
   return (
     <div
       ref={containerRef}
-      className="relative flex-1 flex flex-col items-center justify-between editor-workspace-grid overflow-auto p-2.5 sm:p-6"
+      className="relative flex-1 flex flex-col items-center justify-between editor-romance-backdrop editor-workspace-grid overflow-auto p-2.5 sm:p-6"
     >
+      <FairyLights count={16} className="opacity-70" />
+
       {/* Top Floating Page Switcher + Drawing Status Pill */}
-      <div className="z-20 flex flex-wrap items-center justify-center gap-2">
-        <div className="flex items-center gap-1.5 rounded-full border border-border bg-white/95 p-1 shadow-soft backdrop-blur">
+      <div className="z-20 flex flex-wrap items-center justify-center gap-2 pt-2">
+        <div className="flex items-center gap-1.5 rounded-full border border-gold/35 bg-cream/95 p-1 shadow-card backdrop-blur">
           <button
             type="button"
             onClick={() => setActivePage('front')}
@@ -565,7 +568,7 @@ export function CanvasStage({
       <div className="my-4 flex items-center justify-center">
         <div
           className={cn(
-            'relative rounded-lg shadow-card ring-1 ring-charcoal/10 bg-white overflow-hidden',
+            'relative rounded-xl shadow-[0_24px_60px_-14px_rgba(0,0,0,0.65),0_0_38px_rgba(217,166,87,0.16)] ring-1 ring-gold/45 bg-white overflow-hidden',
             isDrawingMode ? 'cursor-crosshair touch-none' : 'touch-manipulation'
           )}
           style={{ width: scaledW, height: scaledH }}
@@ -720,7 +723,7 @@ export function CanvasStage({
 
       {/* Bottom Floating Zoom & Hint Controls */}
       <div className="z-20 flex flex-wrap items-center justify-center gap-3">
-        <div className="flex items-center gap-1 rounded-full border border-border bg-white/95 px-2 py-1 shadow-soft backdrop-blur">
+        <div className="flex items-center gap-1 rounded-full border border-gold/35 bg-cream/95 px-2 py-1 shadow-card backdrop-blur">
           <button
             type="button"
             onClick={() => {

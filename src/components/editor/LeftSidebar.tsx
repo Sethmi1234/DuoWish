@@ -271,7 +271,7 @@ export function LeftSidebar({ onClose }: { onClose?: () => void } = {}) {
   return (
     <div className="flex h-full max-w-[92vw] bg-white border-r border-border">
       {/* Vertical Icon Rail */}
-      <div className="w-[60px] sm:w-[68px] shrink-0 overflow-y-auto border-r border-border bg-cream/60 py-2 flex flex-col items-center gap-1 thin-scrollbar">
+      <div className="w-[60px] sm:w-[68px] shrink-0 overflow-y-auto border-r border-gold/25 bg-gradient-to-b from-[#4F0811] via-[#3A060D] to-[#260408] py-2.5 flex flex-col items-center gap-1.5 thin-scrollbar">
         {TABS.map((t) => {
           const Icon = t.icon;
           const active = activeTab === t.id;
@@ -284,10 +284,10 @@ export function LeftSidebar({ onClose }: { onClose?: () => void } = {}) {
                 setIsDrawingMode(t.id === 'draw');
               }}
               className={cn(
-                'flex w-12 sm:w-14 flex-col items-center justify-center gap-1 rounded-xl py-2 px-1 text-[10px] font-medium transition-all',
+                'flex w-12 sm:w-14 flex-col items-center justify-center gap-1 rounded-xl py-2 px-1 text-[10px] font-medium transition-all duration-200',
                 active
-                  ? 'bg-burgundy text-cream shadow-sm'
-                  : 'text-charcoal-muted hover:bg-cream-dark hover:text-charcoal'
+                  ? 'bg-gradient-to-br from-gold to-[#C49040] text-burgundy-deep font-semibold shadow-gold scale-[1.03]'
+                  : 'text-white/75 hover:bg-white/10 hover:text-white'
               )}
             >
               <Icon className="h-4 w-4" />

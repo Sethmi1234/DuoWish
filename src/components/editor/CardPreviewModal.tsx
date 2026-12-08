@@ -12,6 +12,11 @@ import {
 import { useEditorStore } from './EditorStoreContext';
 import { StaticCardRenderer } from '@/components/shared/StaticCardRenderer';
 import { SnowfallOverlay } from '@/components/shared/SnowfallOverlay';
+import {
+  FairyLights,
+  FloatingHearts,
+  GoldSparkles,
+} from '@/components/shared/FestiveEffects';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -59,8 +64,11 @@ export function CardPreviewModal({ open, onOpenChange }: CardPreviewModalProps) 
         onOpenChange(v);
       }}
     >
-      <DialogContent className="max-w-4xl max-h-[92vh] overflow-y-auto velvet-crimson-bg text-white border-gold/30">
+      <DialogContent className="max-w-4xl max-h-[92vh] overflow-y-auto velvet-crimson-bg text-white border-gold/35">
         <SnowfallOverlay density="festive" tone="light" />
+        <FairyLights count={14} className="opacity-85" />
+        <FloatingHearts className="opacity-55" />
+        <GoldSparkles className="opacity-65" />
 
         <DialogHeader className="relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-2 pr-6">
@@ -100,7 +108,7 @@ export function CardPreviewModal({ open, onOpenChange }: CardPreviewModalProps) 
             <button
               type="button"
               onClick={() => setEnvelopeOpened(true)}
-              className="group relative w-full max-w-md aspect-[4/3] rounded-2xl shadow-card ring-1 ring-gold/40 transition-transform duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden text-left"
+              className="group relative w-full max-w-md aspect-[4/3] rounded-2xl shadow-card ring-1 ring-gold/45 transition-transform duration-300 hover:scale-[1.02] cursor-pointer overflow-hidden text-left animate-envelope-float"
               style={{ backgroundColor: envelope.envelopeColor }}
             >
               {/* Inner gold lining triangle */}
@@ -148,7 +156,7 @@ export function CardPreviewModal({ open, onOpenChange }: CardPreviewModalProps) 
           </div>
         ) : (
           /* STEP 2: CARD SPREAD + SECRET MESSAGE + WISHES */
-          <div className="relative z-10 space-y-6 pt-2">
+          <div className="relative z-10 space-y-6 pt-2 animate-fade-up">
             {/* Front / Inside Toggle */}
             <div className="flex justify-center gap-2">
               <Button

@@ -73,7 +73,11 @@ export function TopToolbar({
   const [editingTitle, setEditingTitle] = useState(false);
 
   return (
-    <header className="z-30 flex h-14 shrink-0 items-center justify-between gap-1 sm:gap-2 border-b border-border bg-white px-2 sm:px-4">
+    <header className="relative z-30 flex h-14 shrink-0 items-center justify-between gap-1 sm:gap-2 border-b border-gold/35 bg-gradient-to-r from-[#FFFDF9] via-[#FBF7F0] to-[#FFF9F2] px-2 sm:px-4 shadow-[0_2px_14px_rgba(91,10,19,0.06)]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-burgundy via-gold to-burgundy"
+      />
       {/* Left: Back + Title + Undo/Redo */}
       <div className="flex items-center gap-1 sm:gap-2 min-w-0">
         {onToggleLeftMobile && (
