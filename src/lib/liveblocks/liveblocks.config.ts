@@ -123,6 +123,8 @@ export const {
   useCanUndo,
   useCanRedo,
   useHistory,
+  useBroadcastEvent,
+  useEventListener,
 } = createRoomContext<
   LivePresence,
   LiveStorage,

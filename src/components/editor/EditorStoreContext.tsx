@@ -14,6 +14,7 @@ import type {
 } from '@/types/card';
 import type { CollaboratorInfo, PresenceState } from '@/types/collaboration';
 import type { CardTemplate } from '@/types/template';
+import type { RoomBroadcastEvent } from '@/types/call';
 
 export type SaveStatus = 'saved' | 'saving' | 'unsaved' | 'error';
 
@@ -113,6 +114,12 @@ export interface EditorStoreValue {
   // Persistence
   saveNow: () => Promise<void>;
   initialCard: CardDocumentDTO;
+
+  // Room-scoped real-time broadcast events (call signaling & room chat)
+  broadcastRoomEvent: (event: RoomBroadcastEvent) => void;
+  subscribeRoomEvent: (
+    listener: (event: RoomBroadcastEvent) => void
+  ) => () => void;
 }
 
 export const EditorStoreContext = createContext<EditorStoreValue | null>(null);

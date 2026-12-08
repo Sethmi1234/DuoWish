@@ -22,9 +22,12 @@ import {
   useStatus,
   useStorage,
   useUndo,
+  useBroadcastEvent,
+  useEventListener,
   type LiveBackgroundRecord,
   type LiveElementRecord,
   type LiveMemoryRecord,
+  type LiveRoomEvent,
   type LiveStorage,
   type LiveWishRecord,
 } from '@/lib/liveblocks/liveblocks.config';
@@ -48,6 +51,7 @@ import type {
 } from '@/types/card';
 import type { CardTemplate } from '@/types/template';
 import type { CollaboratorInfo } from '@/types/collaboration';
+import type { RoomBroadcastEvent } from '@/types/call';
 
 function toLiveBackground(bg: BackgroundConfig): LiveBackgroundRecord {
   return {
@@ -250,6 +254,36 @@ function LiveblocksStoreBridge({
   const canUndo = useCanUndo();
   const canRedo = useCanRedo();
   const history = useHistory();
+  const broadcast = useBroadcastEvent();
+  const roomListenersRef = useRef<Set<(event: RoomBroadcastEvent) => void>>(
+    new Set()
+  );
+
+  useEventListener(({ event }) => {
+    const typed = event as unknown as RoomBroadcastEvent;
+    roomListenersRef.current.forEach((fn) => fn(typed));
+  });
+
+  const broadcastRoomEvent = useCallback(
+    (event: RoomBroadcastEvent) => {
+      try {
+        broadcast(event as unknown as LiveRoomEvent);
+      } catch {
+        // Ignore broadcast errors when offline/reconnecting
+      }
+    },
+    [broadcast]
+  );
+
+  const subscribeRoomEvent = useCallback(
+    (listener: (event: RoomBroadcastEvent) => void) => {
+      roomListenersRef.current.add(listener);
+      return () => {
+        roomListenersRef.current.delete(listener);
+      };
+    },
+    []
+  );
 
   const title = useStorage((root) => root.title) ?? initialCard.title;
   const frontBgRaw = useStorage((root) => root.frontBackground);
@@ -825,6 +859,8 @@ function LiveblocksStoreBridge({
     resumeHistory: history.resume,
     saveNow,
     initialCard,
+    broadcastRoomEvent,
+    subscribeRoomEvent,
   };
 
   return (
@@ -1334,6 +1370,8 @@ function LocalFallbackEditorStore({
     resumeHistory,
     saveNow,
     initialCard,
+    broadcastRoomEvent: () => {},
+    subscribeRoomEvent: () => () => {},
   };
 
   return (
