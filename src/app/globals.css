@@ -88,6 +88,93 @@
   background: rgba(185, 28, 43, 0.42);
 }
 
+/* Shimmering molten-gold text */
+.text-gold-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    #c9913f 0%,
+    #f6dfa6 22%,
+    #d9a657 40%,
+    #fff3d1 52%,
+    #d9a657 64%,
+    #f6dfa6 82%,
+    #c9913f 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scroll reveal base state (activated by <Reveal />) */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-init.reveal-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Glowing gold card border on hover */
+.romance-card {
+  position: relative;
+  isolation: isolate;
+}
+.romance-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(217, 166, 87, 0.75), rgba(185, 28, 43, 0.15), rgba(217, 166, 87, 0.6));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+.romance-card:hover::before {
+  opacity: 1;
+}
+
+/* Warm velvet ambient studio backdrop + fine golden dot grid for the card editor */
+.editor-romance-backdrop {
+  background-color: #24070c;
+  background-image:
+    radial-gradient(rgba(217, 166, 87, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, rgba(217, 166, 87, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(185, 28, 43, 0.28) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 100%, rgba(185, 28, 43, 0.22) 0%, transparent 50%);
+  background-size: 24px 24px, 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+  background-position: 0 0, 12px 12px, 0 0, 0 0, 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-init {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
 /* Glossy crimson wax seal shimmer */
 .wax-seal-gradient {
   background: radial-gradient(circle at 30% 30%, #d42b3c 0%, #a51624 55%, #690a13 100%);

@@ -43,10 +43,15 @@ export function DashboardShell({ children, onCreateNew }: DashboardShellProps) {
           src="/images/couple-cozy-eve.jpg"
           alt=""
           aria-hidden="true"
-          className="h-full w-full scale-105 object-cover object-[55%_center] opacity-[0.24]"
+          className="h-full w-full scale-105 object-cover object-[52%_45%] opacity-[0.62]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#6E0E18]/92 via-[#520911]/55 to-[#2A0408]/92" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_62%,transparent_10%,rgba(42,4,8,0.65)_85%)]" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(107,13,23,0.92) 0%, rgba(88,10,19,0.68) 32%, rgba(62,6,13,0.12) 56%, rgba(42,4,9,0.28) 76%, rgba(28,3,7,0.94) 100%)',
+          }}
+        />
       </div>
 
       <SnowfallOverlay density="subtle" tone="light" />
@@ -102,7 +107,7 @@ export function DashboardShell({ children, onCreateNew }: DashboardShellProps) {
 
       {/* Script Tagline + Profile Footer */}
       <div className="relative z-10 space-y-2 pt-2">
-        <p className="pointer-events-none pb-0.5 text-center font-script text-xl text-gold/90 drop-shadow">
+        <p className="pointer-events-none pb-0.5 text-center font-script text-2xl text-gold drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
           Together Always ♡
         </p>
 

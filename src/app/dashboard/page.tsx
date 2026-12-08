@@ -15,10 +15,12 @@ import {
   ArrowRight,
   Heart,
   PenTool,
+  Check,
 } from 'lucide-react';
 import { DashboardShell } from '@/components/dashboard/DashboardShell';
 import { CardProjectTile } from '@/components/dashboard/CardProjectTile';
 import { StaticCardRenderer } from '@/components/shared/StaticCardRenderer';
+import { FairyLights } from '@/components/shared/FestiveEffects';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -37,6 +39,13 @@ import type { CanvasElement, CardDocumentDTO } from '@/types/card';
 import type { TemplateCategory } from '@/types/template';
 import { cn } from '@/lib/utils';
 
+const TITLE_SUGGESTIONS = [
+  'Our First Christmas Together',
+  'Forever Yours, Christmas 2026',
+  'Under the Mistletoe ♡',
+  'Miles Apart, Close at Heart',
+];
+
 function DashboardContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -52,10 +61,16 @@ function DashboardContent() {
   // Create card modal
   const [createOpen, setCreateOpen] = useState(false);
   const [newTitle, setNewTitle] = useState('Our Christmas Keepsake');
+  const [createModalCat, setCreateModalCat] = useState<TemplateCategory | 'all'>('all');
   const [selectedTplId, setSelectedTplId] = useState<string | null>(
     CHRISTMAS_TEMPLATES[0].id
   );
   const [creating, setCreating] = useState(false);
+
+  const modalTemplates = useMemo(() => {
+    if (createModalCat === 'all') return CHRISTMAS_TEMPLATES;
+    return CHRISTMAS_TEMPLATES.filter((t) => t.category === createModalCat);
+  }, [createModalCat]);
 
   // Delete confirmation modal
   const [deleteTarget, setDeleteTarget] = useState<CardDocumentDTO | null>(
@@ -643,72 +658,135 @@ function DashboardContent() {
 
       {/* Create Card Modal */}
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-        <DialogContent className="max-w-xl">
-          <DialogHeader>
-            <DialogTitle>Create a New Greeting Card</DialogTitle>
-            <DialogDescription>
-              Name your project and pick a starting Christmas template or blank
-              canvas.
-            </DialogDescription>
-          </DialogHeader>
+        <DialogContent className="max-w-2xl overflow-hidden border-gold/40 bg-cream p-0 shadow-2xl">
+          <div className="relative overflow-hidden velvet-crimson-bg border-b border-gold/30 px-6 pt-8 pb-5 text-white">
+            <FairyLights count={12} className="opacity-85" />
+            <DialogHeader className="relative z-10 text-left space-y-1">
+              <p className="font-script text-2xl text-gold leading-none">
+                made with love, together
+              </p>
+              <DialogTitle className="flex items-center gap-2 font-serif text-2xl sm:text-3xl font-semibold text-white">
+                <Sparkles className="h-5 w-5 text-gold shrink-0" />
+                Create Your Christmas Keepsake
+              </DialogTitle>
+              <DialogDescription className="text-xs sm:text-sm text-white/80">
+                Name your shared card and choose a romantic template—or start
+                from a warm blank page to sketch together.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
 
-          <form onSubmit={handleCreateCard} className="space-y-5">
-            <div className="space-y-1.5">
-              <Label htmlFor="card-title">Card Title</Label>
+          <form onSubmit={handleCreateCard} className="p-5 sm:p-6 space-y-5">
+            <div className="space-y-2">
+              <Label htmlFor="card-title" className="text-charcoal font-semibold">
+                Card Title
+              </Label>
               <Input
                 id="card-title"
                 required
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
                 placeholder="e.g., Our First Christmas Together"
+                className="bg-white border-gold/40 focus-visible:border-burgundy"
               />
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
+                {TITLE_SUGGESTIONS.map((idea) => (
+                  <button
+                    key={idea}
+                    type="button"
+                    onClick={() => setNewTitle(idea)}
+                    className={cn(
+                      'rounded-full border px-2.5 py-0.5 text-[11px] transition-colors',
+                      newTitle === idea
+                        ? 'border-burgundy bg-burgundy/10 font-medium text-burgundy'
+                        : 'border-gold/35 bg-white/80 text-charcoal-muted hover:border-burgundy/40 hover:text-burgundy'
+                    )}
+                  >
+                    {idea}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="space-y-2">
-              <Label>Choose Starting Style</Label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto pr-1 thin-scrollbar">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Label className="text-charcoal font-semibold">
+                  Choose Starting Style
+                </Label>
+                <div className="flex flex-wrap gap-1">
+                  {TEMPLATE_CATEGORIES.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setCreateModalCat(cat.id)}
+                      className={cn(
+                        'rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors',
+                        createModalCat === cat.id
+                          ? 'bg-burgundy text-white shadow-sm'
+                          : 'bg-white border border-border text-charcoal-muted hover:text-charcoal'
+                      )}
+                    >
+                      {cat.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto pr-1 thin-scrollbar">
                 <button
                   type="button"
                   onClick={() => setSelectedTplId(null)}
                   className={cn(
-                    'flex flex-col overflow-hidden rounded-xl border text-left transition-all',
+                    'relative flex flex-col overflow-hidden rounded-xl border bg-white text-left transition-all',
                     selectedTplId === null
-                      ? 'border-burgundy bg-burgundy/5 ring-2 ring-burgundy/25'
+                      ? 'border-burgundy ring-2 ring-burgundy/35 shadow-soft'
                       : 'border-border hover:border-burgundy/40'
                   )}
                 >
-                  <div className="w-full aspect-square border-b border-dashed border-charcoal-muted/30 bg-[#FFF9F0] flex items-center justify-center text-xs font-medium text-charcoal-muted">
-                    Empty Page
+                  {selectedTplId === null && (
+                    <span className="absolute right-2 top-2 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-burgundy text-white shadow">
+                      <Check className="h-3 w-3" />
+                    </span>
+                  )}
+                  <div className="w-full aspect-square border-b border-dashed border-gold/50 bg-[#FFF9F0] flex flex-col items-center justify-center gap-1.5 text-xs font-medium text-charcoal-muted">
+                    <PenTool className="h-5 w-5 text-burgundy/70" />
+                    <span>Empty Page</span>
                   </div>
                   <div className="p-2.5">
                     <p className="text-xs font-semibold text-charcoal">
                       Blank Card
                     </p>
                     <p className="text-[11px] text-charcoal-muted">
-                      Start fresh
+                      Draw &amp; craft freely
                     </p>
                   </div>
                 </button>
 
-                {CHRISTMAS_TEMPLATES.map((tpl) => {
+                {modalTemplates.map((tpl) => {
                   const previewEls: CanvasElement[] = tpl.frontElements.map(
                     (el, idx) => ({
                       ...el,
                       elementId: `${tpl.id}_modal_${idx}`,
                     })
                   );
+                  const isSelected = selectedTplId === tpl.id;
                   return (
                     <button
                       key={tpl.id}
                       type="button"
                       onClick={() => setSelectedTplId(tpl.id)}
                       className={cn(
-                        'flex flex-col overflow-hidden rounded-xl border text-left transition-all',
-                        selectedTplId === tpl.id
-                          ? 'border-burgundy bg-burgundy/5 ring-2 ring-burgundy/25'
+                        'relative flex flex-col overflow-hidden rounded-xl border bg-white text-left transition-all',
+                        isSelected
+                          ? 'border-burgundy ring-2 ring-burgundy/35 shadow-soft'
                           : 'border-border hover:border-burgundy/40'
                       )}
                     >
+                      {isSelected && (
+                        <span className="absolute right-2 top-2 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-burgundy text-white shadow">
+                          <Check className="h-3 w-3" />
+                        </span>
+                      )}
                       <div className="w-full border-b border-border/60 bg-cream-dark">
                         <StaticCardRenderer
                           background={tpl.frontBackground}
@@ -731,22 +809,30 @@ function DashboardContent() {
               </div>
             </div>
 
-            <DialogFooter>
+            <DialogFooter className="gap-2 pt-1">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setCreateOpen(false)}
+                className="rounded-full"
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={creating}>
+              <Button
+                type="submit"
+                disabled={creating}
+                className="rounded-full bg-gradient-to-r from-burgundy to-burgundy-deep px-6 text-white shadow-ruby hover:from-burgundy-hover hover:to-burgundy-deep"
+              >
                 {creating ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
                     Creating Room...
                   </>
                 ) : (
-                  'Open Collaborative Studio'
+                  <>
+                    <Heart className="h-4 w-4 fill-gold/40 text-gold" />
+                    Open Collaborative Studio
+                  </>
                 )}
               </Button>
             </DialogFooter>
