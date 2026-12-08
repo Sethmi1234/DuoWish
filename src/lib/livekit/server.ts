@@ -1,12 +1,24 @@
 import { AccessToken } from 'livekit-server-sdk';
 
+function cleanEnv(value?: string): string {
+  return (value || '').trim().replace(/^["']|["']$/g, '').trim();
+}
+
+/**
+ * Detects if a secret was accidentally copied from a masked UI field (e.g. •••••••• or ****).
+ */
+export function isMaskedSecret(secret: string): boolean {
+  if (!secret) return false;
+  return /[•●*·]/.test(secret) || secret.includes('\u00e2\u0080\u00a2');
+}
+
 /**
  * Checks whether LiveKit credentials and server URL are present and non-placeholder.
  */
 export function isLivekitConfigured(): boolean {
-  const apiKey = process.env.LIVEKIT_API_KEY?.trim();
-  const apiSecret = process.env.LIVEKIT_API_SECRET?.trim();
-  const url = process.env.LIVEKIT_URL?.trim();
+  const apiKey = cleanEnv(process.env.LIVEKIT_API_KEY);
+  const apiSecret = cleanEnv(process.env.LIVEKIT_API_SECRET);
+  const url = cleanEnv(process.env.LIVEKIT_URL);
 
   if (!apiKey || !apiSecret || !url) return false;
   if (
@@ -33,9 +45,9 @@ export async function createLivekitParticipantToken(params: {
   userAvatar?: string;
   userColor?: string;
 }): Promise<{ token: string; serverUrl: string; roomName: string }> {
-  const apiKey = process.env.LIVEKIT_API_KEY?.trim();
-  const apiSecret = process.env.LIVEKIT_API_SECRET?.trim();
-  const serverUrl = process.env.LIVEKIT_URL?.trim();
+  const apiKey = cleanEnv(process.env.LIVEKIT_API_KEY);
+  const apiSecret = cleanEnv(process.env.LIVEKIT_API_SECRET);
+  const serverUrl = cleanEnv(process.env.LIVEKIT_URL);
 
   if (!apiKey || !apiSecret || !serverUrl) {
     throw new Error('LiveKit environment variables are not configured.');
