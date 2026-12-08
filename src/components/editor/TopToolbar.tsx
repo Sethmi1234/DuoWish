@@ -73,9 +73,13 @@ export function TopToolbar({
   const [editingTitle, setEditingTitle] = useState(false);
 
   return (
-    <header className="z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-white px-3 sm:px-4">
+    <header className="relative z-30 flex h-14 shrink-0 items-center justify-between gap-1 sm:gap-2 border-b border-gold/35 bg-gradient-to-r from-[#FFFDF9] via-[#FBF7F0] to-[#FFF9F2] px-2 sm:px-4 shadow-[0_2px_14px_rgba(91,10,19,0.06)]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-burgundy via-gold to-burgundy"
+      />
       {/* Left: Back + Title + Undo/Redo */}
-      <div className="flex items-center gap-2 min-w-0">
+      <div className="flex items-center gap-1 sm:gap-2 min-w-0">
         {onToggleLeftMobile && (
           <Button
             variant="ghost"
@@ -90,7 +94,7 @@ export function TopToolbar({
 
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-charcoal-muted hover:bg-cream-dark hover:text-charcoal"
+          className="inline-flex items-center gap-1.5 rounded-lg px-1.5 sm:px-2 py-1.5 text-xs font-medium text-charcoal-muted hover:bg-cream-dark hover:text-charcoal"
           title="Back to Dashboard"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -110,13 +114,13 @@ export function TopToolbar({
                 setEditingTitle(false);
               }
             }}
-            className="w-40 sm:w-56 rounded-md border border-burgundy/40 bg-cream px-2 py-1 text-sm font-serif font-semibold text-charcoal focus:outline-none"
+            className="w-32 sm:w-56 rounded-md border border-burgundy/40 bg-cream px-2 py-1 text-sm font-serif font-semibold text-charcoal focus:outline-none"
           />
         ) : (
           <button
             type="button"
             onClick={() => setEditingTitle(true)}
-            className="max-w-[140px] sm:max-w-[230px] truncate rounded-md px-2 py-1 font-serif text-sm sm:text-base font-semibold text-charcoal hover:bg-cream-dark text-left"
+            className="max-w-[100px] sm:max-w-[230px] truncate rounded-md px-1.5 sm:px-2 py-1 font-serif text-sm sm:text-base font-semibold text-charcoal hover:bg-cream-dark text-left"
             title="Click to rename card"
           >
             {title}
@@ -212,7 +216,7 @@ export function TopToolbar({
       </div>
 
       {/* Right: Collaborators + Invite + Preview + Download */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1 sm:gap-2 shrink-0">
         {others.length > 0 && (
           <div className="hidden sm:flex items-center -space-x-1.5 mr-1">
             {others.slice(0, 3).map((partner) => (
@@ -255,7 +259,7 @@ export function TopToolbar({
           size="sm"
           onClick={onToggleChat}
           className={cn(
-            'relative rounded-full h-8 px-3 text-xs transition-colors',
+            'relative rounded-full h-8 w-8 px-0 sm:w-auto sm:px-3 text-xs transition-colors',
             chatOpen
               ? 'border-burgundy bg-burgundy/10 text-burgundy'
               : 'border-burgundy/30 text-charcoal hover:bg-cream-dark'
@@ -275,7 +279,8 @@ export function TopToolbar({
           variant="outline"
           size="sm"
           onClick={onOpenInvite}
-          className="rounded-full h-8 px-3 text-xs border-forest/30 text-forest hover:bg-forest/5"
+          className="rounded-full h-8 w-8 px-0 sm:w-auto sm:px-3 text-xs border-forest/30 text-forest hover:bg-forest/5"
+          title="Invite Partner"
         >
           <UserPlus className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Invite Partner</span>
@@ -285,7 +290,8 @@ export function TopToolbar({
           variant="secondary"
           size="sm"
           onClick={onOpenPreview}
-          className="rounded-full h-8 px-3 text-xs"
+          className="rounded-full h-8 w-8 px-0 sm:w-auto sm:px-3 text-xs"
+          title="Preview Card"
         >
           <Eye className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Preview</span>
@@ -294,7 +300,8 @@ export function TopToolbar({
         <Button
           size="sm"
           onClick={onOpenExport}
-          className="rounded-full h-8 px-3.5 text-xs"
+          className="rounded-full h-8 w-8 px-0 sm:w-auto sm:px-3.5 text-xs"
+          title="Download Card"
         >
           <Download className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Download</span>

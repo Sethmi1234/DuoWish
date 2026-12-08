@@ -57,7 +57,7 @@ export function CallControls({
         title={isMicMuted ? 'Unmute microphone' : 'Mute microphone'}
         aria-label={isMicMuted ? 'Unmute microphone' : 'Mute microphone'}
         className={cn(
-          'flex h-9 w-9 items-center justify-center rounded-full transition-all disabled:opacity-45',
+          'flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full transition-all disabled:opacity-45',
           isMicMuted
             ? 'bg-red-600 text-white hover:bg-red-700 shadow-sm'
             : 'bg-white/12 text-white hover:bg-white/20 border border-white/15'
@@ -78,7 +78,7 @@ export function CallControls({
         title={isCameraOff ? 'Turn camera on' : 'Turn camera off'}
         aria-label={isCameraOff ? 'Turn camera on' : 'Turn camera off'}
         className={cn(
-          'flex h-9 w-9 items-center justify-center rounded-full transition-all disabled:opacity-45',
+          'flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full transition-all disabled:opacity-45',
           isCameraOff
             ? 'bg-red-600/85 text-white hover:bg-red-700 shadow-sm'
             : 'bg-white/12 text-white hover:bg-white/20 border border-white/15'
@@ -99,7 +99,7 @@ export function CallControls({
           onClick={onSwitchCamera}
           title="Switch camera"
           aria-label="Switch camera"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/12 text-white transition-all hover:bg-white/20 disabled:opacity-45"
+          className="flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/15 bg-white/12 text-white transition-all hover:bg-white/20 disabled:opacity-45"
         >
           <SwitchCamera className="h-4 w-4" />
         </button>
@@ -113,7 +113,7 @@ export function CallControls({
         title={isAudioOnly ? 'Switch back to video' : 'Audio-only mode'}
         aria-label={isAudioOnly ? 'Switch back to video' : 'Audio-only mode'}
         className={cn(
-          'flex h-9 w-9 items-center justify-center rounded-full transition-all disabled:opacity-45',
+          'flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full transition-all disabled:opacity-45',
           isAudioOnly
             ? 'bg-gold text-burgundy-deep shadow-gold font-semibold'
             : 'border border-white/15 bg-white/12 text-white hover:bg-white/20'
@@ -128,7 +128,7 @@ export function CallControls({
         onClick={onToggleChat}
         title="Open studio chat"
         aria-label="Open studio chat"
-        className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/12 text-white transition-all hover:bg-white/20"
+        className="relative flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/15 bg-white/12 text-white transition-all hover:bg-white/20"
       >
         <MessageCircle className="h-4 w-4" />
         {unreadChatCount > 0 && (
@@ -144,7 +144,7 @@ export function CallControls({
         onClick={onToggleMinimize}
         title={isMinimized ? 'Restore call panel' : 'Minimize call panel'}
         aria-label={isMinimized ? 'Restore call panel' : 'Minimize call panel'}
-        className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/12 text-white transition-all hover:bg-white/20"
+        className="flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/15 bg-white/12 text-white transition-all hover:bg-white/20"
       >
         {isMinimized ? (
           <Maximize2 className="h-4 w-4" />
@@ -159,7 +159,7 @@ export function CallControls({
         onClick={onLeaveCall}
         title="Leave call"
         aria-label="Leave call"
-        className="ml-1 flex h-9 items-center gap-1.5 rounded-full bg-red-600 px-3.5 text-xs font-semibold text-white shadow transition-all hover:bg-red-700"
+        className="ml-1 flex h-10 sm:h-9 items-center gap-1.5 rounded-full bg-red-600 px-3.5 text-xs font-semibold text-white shadow transition-all hover:bg-red-700"
       >
         <PhoneOff className="h-3.5 w-3.5" />
         <span className="hidden sm:inline">Leave</span>

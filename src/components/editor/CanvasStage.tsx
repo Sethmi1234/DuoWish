@@ -28,6 +28,7 @@ import {
 import { useEditorStore } from './EditorStoreContext';
 import { CanvasElementNode } from './CanvasElementNode';
 import { LiveCursorsOverlay } from './LiveCursorsOverlay';
+import { FairyLights } from '@/components/shared/FestiveEffects';
 import { cn } from '@/lib/utils';
 
 interface ActiveStroke {
@@ -94,10 +95,12 @@ export function CanvasStage({
   const computeFitZoom = useCallback(() => {
     const el = containerRef.current;
     if (!el) return 0.65;
-    const availW = Math.max(240, el.clientWidth - 64);
-    const availH = Math.max(240, el.clientHeight - 120);
+    const padX = el.clientWidth < 500 ? 20 : 64;
+    const padY = el.clientWidth < 500 ? 72 : 120;
+    const availW = Math.max(200, el.clientWidth - padX);
+    const availH = Math.max(200, el.clientHeight - padY);
     const ratio = Math.min(availW / canvasWidth, availH / canvasHeight, 0.92);
-    return Math.max(0.28, Number(ratio.toFixed(2)));
+    return Math.max(0.22, Number(ratio.toFixed(2)));
   }, [canvasWidth, canvasHeight]);
 
   useEffect(() => {
@@ -496,16 +499,18 @@ export function CanvasStage({
   return (
     <div
       ref={containerRef}
-      className="relative flex-1 flex flex-col items-center justify-between editor-workspace-grid overflow-auto p-4 sm:p-6"
+      className="relative flex-1 flex flex-col items-center justify-between editor-romance-backdrop editor-workspace-grid overflow-auto p-2.5 sm:p-6"
     >
+      <FairyLights count={16} className="opacity-70" />
+
       {/* Top Floating Page Switcher + Drawing Status Pill */}
-      <div className="z-20 flex flex-wrap items-center justify-center gap-2">
-        <div className="flex items-center gap-1.5 rounded-full border border-border bg-white/95 p-1 shadow-soft backdrop-blur">
+      <div className="z-20 flex flex-wrap items-center justify-center gap-2 pt-2">
+        <div className="flex items-center gap-1.5 rounded-full border border-gold/35 bg-cream/95 p-1 shadow-card backdrop-blur">
           <button
             type="button"
             onClick={() => setActivePage('front')}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all',
+              'inline-flex items-center gap-1.5 rounded-full px-3 sm:px-4 py-1.5 text-xs font-semibold transition-all',
               activePage === 'front'
                 ? 'bg-burgundy text-cream shadow-sm'
                 : 'text-charcoal-muted hover:text-charcoal'
@@ -521,7 +526,7 @@ export function CanvasStage({
             type="button"
             onClick={() => setActivePage('inside')}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all',
+              'inline-flex items-center gap-1.5 rounded-full px-3 sm:px-4 py-1.5 text-xs font-semibold transition-all',
               activePage === 'inside'
                 ? 'bg-forest text-cream shadow-sm'
                 : 'text-charcoal-muted hover:text-charcoal'
@@ -563,8 +568,8 @@ export function CanvasStage({
       <div className="my-4 flex items-center justify-center">
         <div
           className={cn(
-            'relative rounded-lg shadow-card ring-1 ring-charcoal/10 bg-white overflow-hidden',
-            isDrawingMode && 'cursor-crosshair'
+            'relative rounded-xl shadow-[0_24px_60px_-14px_rgba(0,0,0,0.65),0_0_38px_rgba(217,166,87,0.16)] ring-1 ring-gold/45 bg-white overflow-hidden',
+            isDrawingMode ? 'cursor-crosshair touch-none' : 'touch-manipulation'
           )}
           style={{ width: scaledW, height: scaledH }}
           onMouseLeave={() => {
@@ -636,7 +641,7 @@ export function CanvasStage({
                 rotateEnabled
                 anchorFill="#FFFFFF"
                 anchorStroke="#7B2638"
-                anchorSize={9}
+                anchorSize={11}
                 anchorCornerRadius={2}
                 borderStroke="#7B2638"
                 borderStrokeWidth={1.5}
@@ -718,7 +723,7 @@ export function CanvasStage({
 
       {/* Bottom Floating Zoom & Hint Controls */}
       <div className="z-20 flex flex-wrap items-center justify-center gap-3">
-        <div className="flex items-center gap-1 rounded-full border border-border bg-white/95 px-2 py-1 shadow-soft backdrop-blur">
+        <div className="flex items-center gap-1 rounded-full border border-gold/35 bg-cream/95 px-2 py-1 shadow-card backdrop-blur">
           <button
             type="button"
             onClick={() => {

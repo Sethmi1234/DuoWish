@@ -154,8 +154,8 @@ export function VideoCallPanel({
     return (
       <div
         className={cn(
-          'fixed bottom-4 z-40 flex items-center gap-2 rounded-full border border-gold/45 bg-[#26050A]/95 px-3.5 py-2 text-white shadow-card backdrop-blur-md transition-all',
-          chatOpen ? 'right-[360px]' : 'right-4'
+          'fixed bottom-14 sm:bottom-4 right-3 sm:right-4 z-40 flex items-center gap-2 rounded-full border border-gold/45 bg-[#26050A]/95 px-3.5 py-2 text-white shadow-card backdrop-blur-md transition-all',
+          chatOpen && 'lg:right-[360px]'
         )}
       >
         {/* Keep remote audio playing smoothly while minimized */}
@@ -251,9 +251,9 @@ export function VideoCallPanel({
         'fixed z-40 flex flex-col overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-b from-[#3E0710] via-[#2B050A] to-[#1D0307] text-white shadow-[0_24px_60px_-10px_rgba(0,0,0,0.65)] transition-shadow',
         !pos &&
           (chatOpen
-            ? 'bottom-4 right-4 lg:right-[360px]'
-            : 'bottom-4 right-4'),
-        isAudioOnly ? 'w-[310px] max-w-[calc(100vw-24px)]' : 'w-[355px] sm:w-[390px] max-w-[calc(100vw-24px)]'
+            ? 'inset-x-2 bottom-14 sm:inset-x-auto sm:bottom-4 sm:right-4 lg:right-[360px]'
+            : 'inset-x-2 bottom-14 sm:inset-x-auto sm:bottom-4 sm:right-4'),
+        isAudioOnly ? 'w-auto sm:w-[310px]' : 'w-auto sm:w-[390px]'
       )}
       role="dialog"
       aria-label="Live studio audio and video call"

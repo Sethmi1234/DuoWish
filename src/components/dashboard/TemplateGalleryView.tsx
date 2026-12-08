@@ -148,7 +148,7 @@ export function TemplateGalleryView() {
             variant="gold"
             onClick={() => handleStartCard(null, 'Blank Christmas Card')}
             disabled={creatingId !== null}
-            className="rounded-full px-5 font-semibold"
+            className="w-full sm:w-auto rounded-full px-5 font-semibold"
           >
             {creatingId === 'blank' ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -168,7 +168,7 @@ export function TemplateGalleryView() {
             <p className="px-2 text-xs font-semibold uppercase tracking-wider text-gold">
               Categories
             </p>
-            <div className="flex lg:flex-col flex-wrap gap-1">
+            <div className="flex flex-nowrap overflow-x-auto lg:flex-col lg:overflow-visible gap-1.5 pb-1 thin-scrollbar">
               {TEMPLATE_CATEGORIES.map((cat) => {
                 const Icon = CAT_ICONS[cat.id];
                 const active = selectedCategory === cat.id;
@@ -178,7 +178,7 @@ export function TemplateGalleryView() {
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
                     className={cn(
-                      'flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all text-left',
+                      'flex shrink-0 whitespace-nowrap items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all text-left',
                       active
                         ? 'bg-burgundy text-white shadow-sm ring-1 ring-gold/40'
                         : 'text-white/75 hover:bg-white/10 hover:text-white'

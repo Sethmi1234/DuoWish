@@ -3,6 +3,7 @@ import { HeroSection } from '@/components/landing/HeroSection';
 import { HowItWorks } from '@/components/landing/HowItWorks';
 import { FeaturedTemplates } from '@/components/landing/FeaturedTemplates';
 import { FeaturesShowcase } from '@/components/landing/FeaturesShowcase';
+import { LoveNotes } from '@/components/landing/LoveNotes';
 import { FinalCTA } from '@/components/landing/FinalCTA';
 import { Footer } from '@/components/landing/Footer';
 
@@ -17,6 +18,7 @@ export default function HomePage() {
         <HowItWorks />
         <FeaturedTemplates />
         <FeaturesShowcase />
+        <LoveNotes />
         <FinalCTA />
       </main>
       <Footer />
