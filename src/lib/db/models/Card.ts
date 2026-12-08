@@ -98,7 +98,7 @@ const CardSchema = new Schema<ICard>(
         liningColor: { type: String, default: '#D6AD65' },
         waxSealText: { type: String, default: 'CT' },
         recipientName: { type: String, default: 'To My Favorite Person' },
-        senderNames: { type: String, default: 'Made Together on CardTogether' },
+        senderNames: { type: String, default: 'Made Together on DuoWish' },
       },
       wishes: {
         type: [

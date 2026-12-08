@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 36 100% 97%; /* Warm Cream #FFF9F0 */
-    --foreground: 0 0% 15%; /* Dark Charcoal #252525 */
+    --background: 38 56% 96%; /* Warm Candlelight Ivory #FBF7F0 */
+    --foreground: 18 35% 11%; /* Espresso Cocoa #261812 */
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 15%;
+    --card-foreground: 18 35% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 15%;
-    --primary: 347 53% 32%; /* Deep Burgundy #7B2638 */
-    --primary-foreground: 36 100% 97%;
-    --secondary: 161 54% 19%; /* Forest Green #174C3B */
-    --secondary-foreground: 36 100% 97%;
-    --muted: 36 38% 92%;
-    --muted-foreground: 20 6% 36%;
-    --accent: 38 58% 62%; /* Champagne Gold #D6AD65 */
-    --accent-foreground: 0 0% 15%;
-    --destructive: 0 72% 51%;
+    --popover-foreground: 18 35% 11%;
+    --primary: 354 74% 42%; /* Ruby Crimson #B91C2B */
+    --primary-foreground: 38 56% 97%;
+    --secondary: 157 49% 22%; /* Cozy Pine Evergreen #1D543F */
+    --secondary-foreground: 38 56% 97%;
+    --muted: 39 48% 90%;
+    --muted-foreground: 17 19% 36%;
+    --accent: 36 63% 60%; /* Warm Gold #D9A657 */
+    --accent-foreground: 18 35% 11%;
+    --destructive: 0 74% 48%;
     --destructive-foreground: 0 0% 100%;
-    --border: 34 30% 87%;
-    --input: 34 30% 87%;
-    --ring: 347 53% 32%;
-    --radius: 0.75rem;
+    --border: 36 33% 85%;
+    --input: 36 33% 85%;
+    --ring: 354 74% 42%;
+    --radius: 0.85rem;
   }
 
   * {
@@ -39,17 +39,37 @@
   }
 }
 
-/* Subtle studio grid background for the card editor workspace */
+/* Velvet crimson gradient for hero, dark sidebar, and festive preview backdrops */
+.velvet-crimson-bg {
+  background: radial-gradient(circle at 75% 25%, #8f1422 0%, #640b15 48%, #3c050b 100%);
+}
+
+/* Cozy dark cranberry-velvet section surface */
+.cozy-velvet-section {
+  background: radial-gradient(circle at 20% 20%, #3d0911 0%, #28060b 55%, #1c0408 100%);
+}
+
+/* Deep fireside velvet backdrop */
+.cozy-velvet-deep {
+  background: linear-gradient(180deg, #1b0408 0%, #24060b 50%, #160306 100%);
+}
+
+/* Cozy Christmas crimson & warm firelight gold banner */
+.cozy-christmas-banner {
+  background: linear-gradient(115deg, #6f0d18 0%, #981625 52%, #550912 100%);
+}
+
+/* Rich velvet studio dot grid for the card editor workspace */
 .editor-workspace-grid {
-  background-color: #f4eee4;
+  background-color: #24070c;
   background-image:
-    radial-gradient(rgba(123, 38, 56, 0.08) 1px, transparent 1px),
-    radial-gradient(rgba(23, 76, 59, 0.05) 1px, transparent 1px);
+    radial-gradient(rgba(217, 166, 87, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: 0 0, 12px 12px;
 }
 
-/* Custom slim scrollbars for sidebars */
+/* Custom slim scrollbars */
 .thin-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -60,19 +80,19 @@
 }
 
 .thin-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(123, 38, 56, 0.18);
+  background: rgba(185, 28, 43, 0.22);
   border-radius: 9999px;
 }
 
 .thin-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(123, 38, 56, 0.35);
+  background: rgba(185, 28, 43, 0.42);
 }
 
-/* Wax seal metallic shimmer */
+/* Glossy crimson wax seal shimmer */
 .wax-seal-gradient {
-  background: radial-gradient(circle at 30% 30%, #a1344b 0%, #7b2638 55%, #551624 100%);
+  background: radial-gradient(circle at 30% 30%, #d42b3c 0%, #a51624 55%, #690a13 100%);
   box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.25),
+    inset 0 2px 5px rgba(255, 255, 255, 0.28),
     inset 0 -3px 6px rgba(0, 0, 0, 0.35),
-    0 6px 16px rgba(85, 22, 36, 0.35);
+    0 8px 20px rgba(60, 5, 11, 0.45);
 }

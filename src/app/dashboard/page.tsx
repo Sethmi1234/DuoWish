@@ -13,6 +13,8 @@ import {
   FolderHeart,
   Loader2,
   ArrowRight,
+  Heart,
+  PenTool,
 } from 'lucide-react';
 import { DashboardShell } from '@/components/dashboard/DashboardShell';
 import { CardProjectTile } from '@/components/dashboard/CardProjectTile';
@@ -30,7 +32,9 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { CHRISTMAS_TEMPLATES } from '@/lib/templates/christmasTemplates';
+import { TEMPLATE_CATEGORIES } from '@/lib/templates';
 import type { CanvasElement, CardDocumentDTO } from '@/types/card';
+import type { TemplateCategory } from '@/types/template';
 import { cn } from '@/lib/utils';
 
 function DashboardContent() {
@@ -43,6 +47,7 @@ function DashboardContent() {
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [tab, setTab] = useState<'all' | 'owned' | 'shared'>('all');
+  const [quickTplCat, setQuickTplCat] = useState<TemplateCategory | 'all'>('all');
 
   // Create card modal
   const [createOpen, setCreateOpen] = useState(false);
@@ -57,6 +62,26 @@ function DashboardContent() {
     null
   );
   const [deleting, setDeleting] = useState(false);
+  const [christmasLabel, setChristmasLabel] = useState('Cozy Christmas Season');
+
+  useEffect(() => {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let target = new Date(now.getFullYear(), 11, 25);
+    if (today > target) {
+      target = new Date(now.getFullYear() + 1, 11, 25);
+    }
+    const diffDays = Math.round(
+      (target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)
+    );
+    if (diffDays === 0) {
+      setChristmasLabel('Merry Christmas!');
+    } else if (diffDays === 1) {
+      setChristmasLabel('Christmas Eve Tonight');
+    } else {
+      setChristmasLabel(`${diffDays} Days Until Christmas`);
+    }
+  }, []);
 
   const fetchCards = useCallback(async () => {
     setLoading(true);
@@ -100,8 +125,40 @@ function DashboardContent() {
     });
   }, [cards, tab, search, currentUserId]);
 
+  const quickTemplates = useMemo(() => {
+    return CHRISTMAS_TEMPLATES.filter(
+      (t) => quickTplCat === 'all' || t.category === quickTplCat
+    ).slice(0, 4);
+  }, [quickTplCat]);
+
   const myCount = cards.filter((c) => c.ownerId === currentUserId).length;
   const sharedCount = cards.filter((c) => c.ownerId !== currentUserId).length;
+
+  async function handleQuickTemplate(templateId: string, title: string) {
+    setCreating(true);
+    try {
+      const res = await fetch('/api/cards', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title,
+          occasion: 'christmas',
+          templateId,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast.error(data.error || 'Failed to create card');
+        setCreating(false);
+        return;
+      }
+      toast.success('Opening studio...');
+      router.push(`/editor/${data.card.id}`);
+    } catch {
+      toast.error('Failed to create card');
+      setCreating(false);
+    }
+  }
 
   async function handleCreateCard(e: React.FormEvent) {
     e.preventDefault();
@@ -174,170 +231,414 @@ function DashboardContent() {
   return (
     <DashboardShell onCreateNew={() => setCreateOpen(true)}>
       <div className="space-y-8">
-        {/* Welcome Banner */}
-        <section className="relative overflow-hidden rounded-3xl bg-forest p-6 sm:p-8 text-cream shadow-card">
-          <div className="pointer-events-none absolute -right-12 -top-12 h-52 w-52 rounded-full bg-gold/15 blur-2xl" />
-          <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-                Holiday Creative Studio
-              </p>
-              <h1 className="font-serif text-2xl sm:text-3xl font-semibold">
-                Welcome back, {session?.user?.name?.split(' ')[0] || 'Creator'}
-              </h1>
-              <p className="max-w-xl text-sm text-cream/85">
-                Reopen an existing Christmas card, start from a new template, or
-                jump into a room shared by your partner.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <Button
-                variant="gold"
-                onClick={() => setCreateOpen(true)}
-                className="rounded-full px-6 font-semibold"
-              >
-                <Plus className="h-4 w-4" />
-                Create New Card
-              </Button>
-              <Link href="/templates">
+        {/* Top Search Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="relative w-full sm:w-80">
+            <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-white/60" />
+            <Input
+              placeholder="Search your cards..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-10 rounded-full bg-white/10 border-white/20 text-white placeholder:text-white/55 shadow-sm focus-visible:border-gold"
+            />
+          </div>
+          <Link href="/templates">
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-full border-gold/40 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-gold" />
+              Browse {CHRISTMAS_TEMPLATES.length} Templates
+            </Button>
+          </Link>
+        </div>
+
+        {/* Cinematic Velvet Crimson & Fireside Gold Couples Banner */}
+        <section className="relative overflow-hidden rounded-[28px] border border-gold/35 bg-[#2A050A] text-white shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)]">
+          {/* Atmospheric Multi-Layer Backdrop */}
+          <img
+            src="/images/couple-cozy-eve.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-right opacity-30 blur-[2px]"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#28040A] via-[#540A14]/90 to-[#2B050B]/55" />
+          <div className="pointer-events-none absolute -top-20 left-1/3 h-60 w-60 rounded-full bg-gold/20 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 right-8 h-64 w-64 rounded-full bg-burgundy/40 blur-3xl" />
+          <div className="pointer-events-none absolute inset-3 rounded-[20px] border border-gold/20" />
+
+          {/* Delicate Top Fairy-Light Garland */}
+          <svg
+            viewBox="0 0 1000 64"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-14 w-full opacity-90"
+          >
+            <path
+              d="M 0 10 Q 250 44 500 14 T 1000 12"
+              fill="none"
+              stroke="#D9A657"
+              strokeOpacity="0.35"
+              strokeWidth="1"
+            />
+            <path
+              d="M 30 4 Q 290 30 560 16 T 985 20"
+              fill="none"
+              stroke="#D9A657"
+              strokeOpacity="0.22"
+              strokeWidth="1"
+            />
+            {[
+              { x: 95, y: 21, r: 2.5, c: '#FBF3E2' },
+              { x: 195, y: 28, r: 3, c: '#D9A657' },
+              { x: 300, y: 27, r: 2.4, c: '#FBF3E2' },
+              { x: 405, y: 21, r: 3.2, c: '#D9A657' },
+              { x: 515, y: 15, r: 2.5, c: '#FBF3E2' },
+              { x: 635, y: 12, r: 3, c: '#D9A657' },
+              { x: 750, y: 10, r: 2.4, c: '#FBF3E2' },
+              { x: 865, y: 12, r: 3.2, c: '#D9A657' },
+              { x: 945, y: 15, r: 2.5, c: '#FBF3E2' },
+            ].map((b, i) => (
+              <g key={i}>
+                <circle cx={b.x} cy={b.y} r={b.r * 3} fill={b.c} fillOpacity="0.18" />
+                <circle cx={b.x} cy={b.y} r={b.r} fill={b.c} fillOpacity="0.92" />
+              </g>
+            ))}
+          </svg>
+
+          {/* Main Grid Content */}
+          <div className="relative z-10 grid items-center gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-12">
+            {/* Left Column */}
+            <div className="space-y-5 text-center lg:col-span-7 lg:text-left">
+              <div className="flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold backdrop-blur-sm">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  DuoWish Couples Studio
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
+                  {christmasLabel}
+                </span>
+              </div>
+
+              <div className="space-y-2.5">
+                <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.12] tracking-tight text-white flex items-center gap-2.5 justify-center lg:justify-start flex-wrap">
+                  Welcome back,{' '}
+                  <span className="italic text-gold">
+                    {session?.user?.name?.split(' ')[0] || 'Creator'}
+                  </span>
+                  <Heart className="h-6 w-6 fill-gold text-gold inline shrink-0" />
+                </h1>
+                <p className="max-w-xl mx-auto lg:mx-0 text-sm sm:text-[15px] leading-relaxed text-white/80">
+                  Craft a shared Christmas keepsake together—sketch live on the
+                  same canvas, tuck in a secret love note, and seal it in
+                  crimson velvet.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                <Button
+                  variant="gold"
+                  onClick={() => setCreateOpen(true)}
+                  className="rounded-full px-6 font-semibold shadow-gold"
+                >
+                  Create New Card
+                  <Plus className="h-4 w-4" />
+                </Button>
                 <Button
                   variant="outline"
-                  className="rounded-full border-cream/30 bg-transparent text-cream hover:bg-white/10"
+                  onClick={() => {
+                    setSelectedTplId(null);
+                    setCreateOpen(true);
+                  }}
+                  className="rounded-full border-gold/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
                 >
-                  Template Gallery
+                  <PenTool className="h-4 w-4 text-gold" />
+                  Blank Canvas
                 </Button>
-              </Link>
+                <Link href="/templates">
+                  <Button
+                    variant="outline"
+                    className="rounded-full border-white/20 bg-white/5 text-white/90 hover:bg-white/15 hover:text-white"
+                  >
+                    Explore Gallery
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-xs text-white/75">
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold/80" />
+                  Live Partner Cursors
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold/80" />
+                  Secret Wax-Seal Notes
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold/80" />
+                  Print-Ready PNG &amp; PDF
+                </span>
+              </div>
+            </div>
+
+            {/* Right Column: Layered 3-Piece Romantic Keepsake Collage */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[330px] pt-3 pb-2">
+                {/* Back-left tilted velvet envelope card */}
+                <div className="hidden sm:block absolute -left-5 top-6 w-36 -rotate-6 overflow-hidden rounded-2xl border border-gold/35 bg-[#3D070F] p-1.5 shadow-2xl">
+                  <img
+                    src="/images/hero-envelope.jpg"
+                    alt="Crimson velvet Christmas envelope"
+                    className="aspect-square w-full rounded-xl object-cover"
+                  />
+                </div>
+
+                {/* Center-front main couple keepsake card */}
+                <div className="relative z-10 mx-auto w-60 sm:w-64 rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-300 rounded-2xl bg-cream p-2.5 pb-3 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] ring-1 ring-gold/60">
+                  <img
+                    src="/images/couple-cozy-eve.jpg"
+                    alt="Couple hugging beside glowing Christmas tree"
+                    className="aspect-[4/3] w-full rounded-xl object-cover"
+                  />
+                  <div className="mt-2 flex items-center justify-between px-1">
+                    <span className="font-script text-xl text-burgundy">
+                      Christmas Together ♡
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-charcoal-muted">
+                      DuoWish
+                    </span>
+                  </div>
+                </div>
+
+                {/* Top-right tucked winter portrait locket */}
+                <div className="absolute -right-2 -top-1 z-20 h-20 w-20 rotate-6 overflow-hidden rounded-2xl border-2 border-gold/80 shadow-xl ring-4 ring-[#2A050A]/70">
+                  <img
+                    src="/images/couple-sidebar.jpg"
+                    alt="Couple smiling under winter snow"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+
+                {/* Bottom-left crimson wax-seal heart badge */}
+                <div className="absolute -left-2 bottom-9 z-20 flex h-11 w-11 items-center justify-center rounded-full wax-seal-gradient border border-gold/60 text-gold shadow-lg">
+                  <Heart className="h-5 w-5 fill-gold text-gold" />
+                </div>
+
+                {/* Bottom frosted-velvet status pill */}
+                <div className="relative z-20 -mt-3 mx-auto w-fit flex items-center gap-2 rounded-full border border-gold/40 bg-[#220408]/90 px-3.5 py-1.5 text-[11px] font-medium text-white/90 shadow-lg backdrop-blur-md">
+                  <span className="h-2 w-2 rounded-full bg-gold shadow-[0_0_8px_rgba(217,166,87,0.9)]" />
+                  {cards.length > 0
+                    ? `${cards.length} Holiday Keepsake${cards.length === 1 ? '' : 's'} in Studio`
+                    : 'Ready for Two • Invite Your Partner'}
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         {/* Quick Stats */}
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-border bg-white p-4 flex items-center gap-3.5 shadow-soft">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-burgundy/10 text-burgundy">
+          <div className="rounded-2xl border border-gold/20 bg-white/[0.06] p-4 flex items-center gap-3.5 shadow-card backdrop-blur-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-burgundy text-gold">
               <FolderHeart className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-charcoal-muted">My Designs</p>
-              <p className="font-serif text-2xl font-semibold text-charcoal">
+              <p className="text-xs text-white/70">My Designs</p>
+              <p className="font-serif text-2xl font-semibold text-white">
                 {myCount}
               </p>
             </div>
           </div>
-          <div className="rounded-2xl border border-border bg-white p-4 flex items-center gap-3.5 shadow-soft">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest/10 text-forest">
+          <div className="rounded-2xl border border-gold/20 bg-white/[0.06] p-4 flex items-center gap-3.5 shadow-card backdrop-blur-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-burgundy-deep text-gold ring-1 ring-gold/30">
               <Users className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-charcoal-muted">Shared With Me</p>
-              <p className="font-serif text-2xl font-semibold text-charcoal">
+              <p className="text-xs text-white/70">Shared With Me</p>
+              <p className="font-serif text-2xl font-semibold text-white">
                 {sharedCount}
               </p>
             </div>
           </div>
           <Link
             href="/templates"
-            className="rounded-2xl border border-border bg-white p-4 flex items-center justify-between shadow-soft transition-colors hover:border-gold"
+            className="rounded-2xl border border-gold/20 bg-white/[0.06] p-4 flex items-center justify-between shadow-card backdrop-blur-sm transition-colors hover:border-gold/55 hover:bg-white/[0.1]"
           >
             <div className="flex items-center gap-3.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/25 text-charcoal">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/20 text-gold">
                 <Sparkles className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs text-charcoal-muted">Christmas Gallery</p>
-                <p className="font-serif text-lg font-semibold text-charcoal">
+                <p className="text-xs text-white/70">Christmas Gallery</p>
+                <p className="font-serif text-xl font-semibold text-white">
                   {CHRISTMAS_TEMPLATES.length} Templates
                 </p>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-charcoal-muted" />
+            <ArrowRight className="h-4 w-4 text-gold" />
           </Link>
         </div>
 
-        {/* Filter & Search Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <Tabs
-            value={tab}
-            onValueChange={(v) => setTab(v as 'all' | 'owned' | 'shared')}
-          >
-            <TabsList>
-              <TabsTrigger value="all">All Cards ({cards.length})</TabsTrigger>
-              <TabsTrigger value="owned">My Designs ({myCount})</TabsTrigger>
-              <TabsTrigger value="shared">
-                Shared With Me ({sharedCount})
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
-
-          <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-charcoal-muted" />
-            <Input
-              placeholder="Search your cards..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 rounded-full bg-white"
-            />
+        {/* Your Cards Section */}
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white">
+              Your Cards
+            </h2>
+            <Tabs
+              value={tab}
+              onValueChange={(v) => setTab(v as 'all' | 'owned' | 'shared')}
+            >
+              <TabsList className="bg-white/10 text-white/75">
+                <TabsTrigger value="all">All ({cards.length})</TabsTrigger>
+                <TabsTrigger value="owned">My Designs ({myCount})</TabsTrigger>
+                <TabsTrigger value="shared">
+                  Shared ({sharedCount})
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
           </div>
+
+          {loading ? (
+            <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {[1, 2, 3, 4].map((n) => (
+                <div
+                  key={n}
+                  className="h-60 animate-pulse rounded-xl border border-white/15 bg-white/[0.06]"
+                />
+              ))}
+            </div>
+          ) : error ? (
+            <div className="rounded-2xl border border-burgundy/40 bg-white/[0.06] p-8 text-center space-y-3">
+              <p className="text-sm font-medium text-gold">{error}</p>
+              <Button variant="gold" size="sm" onClick={fetchCards}>
+                Retry
+              </Button>
+            </div>
+          ) : filteredCards.length === 0 ? (
+            <div className="rounded-3xl border border-dashed border-gold/35 bg-white/[0.05] p-10 text-center space-y-4">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-burgundy text-gold">
+                <Sparkles className="h-6 w-6" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="font-serif text-2xl font-semibold text-white">
+                  {search || tab !== 'all'
+                    ? 'No matching cards yet'
+                    : 'Your studio is ready for your first card'}
+                </h3>
+                <p className="text-sm text-white/75 max-w-md mx-auto">
+                  Pick a romantic Christmas template below or start from a blank
+                  canvas and invite your partner.
+                </p>
+              </div>
+              <div className="flex justify-center gap-3 pt-1">
+                <Button
+                  variant="gold"
+                  onClick={() => setCreateOpen(true)}
+                  className="rounded-full"
+                >
+                  <Plus className="h-4 w-4" />
+                  Create Your First Card
+                </Button>
+                <Link href="/templates">
+                  <Button
+                    variant="outline"
+                    className="rounded-full border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+                  >
+                    Explore Templates
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {filteredCards.map((card) => (
+                <CardProjectTile
+                  key={card.id}
+                  card={card}
+                  currentUserId={currentUserId}
+                  onDuplicate={handleDuplicate}
+                  onDelete={(c) => setDeleteTarget(c)}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Cards Grid */}
-        {loading ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((n) => (
-              <div
-                key={n}
-                className="h-80 animate-pulse rounded-2xl border border-border bg-white/70"
-              />
-            ))}
-          </div>
-        ) : error ? (
-          <div className="rounded-2xl border border-destructive/30 bg-white p-8 text-center space-y-3">
-            <p className="text-sm font-medium text-destructive">{error}</p>
-            <Button variant="outline" size="sm" onClick={fetchCards}>
-              Retry
-            </Button>
-          </div>
-        ) : filteredCards.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-border bg-white p-12 text-center space-y-4">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-burgundy/10 text-burgundy">
-              <Sparkles className="h-6 w-6" />
-            </div>
-            <div className="space-y-1">
-              <h2 className="font-serif text-xl font-semibold text-charcoal">
-                {search || tab !== 'all'
-                  ? 'No matching cards yet'
-                  : 'Your studio is ready for your first card'}
+        {/* Templates For You Quick Strip */}
+        <section className="space-y-4 border-t border-white/10 pt-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white">
+                Templates for You
               </h2>
-              <p className="text-sm text-charcoal-muted max-w-md mx-auto">
-                Start with one of our romantic Christmas templates or open a
-                blank canvas and invite your partner.
+              <p className="text-xs text-white/70">
+                Click any card design to start creating immediately.
               </p>
             </div>
-            <div className="flex justify-center gap-3 pt-2">
-              <Button onClick={() => setCreateOpen(true)} className="rounded-full">
-                <Plus className="h-4 w-4" />
-                Create Your First Card
-              </Button>
-              <Link href="/templates">
-                <Button variant="outline" className="rounded-full">
-                  Explore Templates
-                </Button>
-              </Link>
-            </div>
+            <Link
+              href="/templates"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-gold hover:underline"
+            >
+              See all <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
-        ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredCards.map((card) => (
-              <CardProjectTile
-                key={card.id}
-                card={card}
-                currentUserId={currentUserId}
-                onDuplicate={handleDuplicate}
-                onDelete={(c) => setDeleteTarget(c)}
-              />
+
+          <div className="flex flex-wrap gap-1.5">
+            {TEMPLATE_CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setQuickTplCat(cat.id)}
+                className={cn(
+                  'rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
+                  quickTplCat === cat.id
+                    ? 'bg-burgundy text-white shadow-sm ring-1 ring-gold/40'
+                    : 'bg-white/10 border border-white/15 text-white/80 hover:bg-white/20 hover:text-white'
+                )}
+              >
+                {cat.label}
+              </button>
             ))}
           </div>
-        )}
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {quickTemplates.map((tpl) => {
+              const els: CanvasElement[] = tpl.frontElements.map((el, i) => ({
+                ...el,
+                elementId: `dash_${tpl.id}_${i}`,
+              }));
+              return (
+                <button
+                  key={tpl.id}
+                  type="button"
+                  disabled={creating}
+                  onClick={() => handleQuickTemplate(tpl.id, tpl.name)}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white text-left shadow-soft transition-all hover:-translate-y-1 hover:border-burgundy/40 hover:shadow-card"
+                >
+                  <div className="w-full overflow-hidden border-b border-border/60 bg-cream-dark">
+                    <StaticCardRenderer
+                      background={tpl.frontBackground}
+                      elements={els}
+                      className="transition-transform duration-200 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-3 w-full">
+                    <p className="truncate font-serif text-base font-semibold text-charcoal">
+                      {tpl.name}
+                    </p>
+                    <p className="text-[11px] capitalize text-charcoal-muted">
+                      {tpl.category}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
       </div>
 
       {/* Create Card Modal */}

@@ -9,9 +9,11 @@ import { Footer } from '@/components/landing/Footer';
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-cream">
-      <Navbar />
-      <main className="flex-1">
+      <div className="relative">
+        <Navbar transparentOnHero />
         <HeroSection />
+      </div>
+      <main className="flex-1">
         <HowItWorks />
         <FeaturedTemplates />
         <FeaturesShowcase />

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import {
+  Plus_Jakarta_Sans,
+  Cormorant_Garamond,
   Inter,
   Playfair_Display,
   Great_Vibes,
@@ -8,7 +10,22 @@ import {
 } from 'next/font/google';
 import { Toaster } from 'sonner';
 import { Providers } from '@/components/shared/Providers';
+import { SnowfallOverlay } from '@/components/shared/SnowfallOverlay';
 import './globals.css';
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+});
 
 const inter = Inter({
   subsets: ['latin'],
@@ -42,9 +59,9 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: 'CardTogether — Create Something Beautiful, Together',
+  title: 'DuoWish — Create Something Beautiful, Together',
   description:
-    'A real-time collaborative greeting card creation platform for couples, friends, and loved ones. Design Christmas cards live together.',
+    'A cozy real-time collaborative Christmas greeting card studio for couples, friends, and loved ones.',
 };
 
 export default function RootLayout({
@@ -55,18 +72,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} ${greatVibes.variable} ${lora.variable} ${montserrat.variable}`}
+      className={`${plusJakarta.variable} ${cormorant.variable} ${inter.variable} ${playfair.variable} ${greatVibes.variable} ${lora.variable} ${montserrat.variable}`}
     >
       <body className="min-h-screen bg-cream text-charcoal font-sans antialiased">
         <Providers>
+          <SnowfallOverlay
+            density="festive"
+            tone="global"
+            className="fixed inset-0 z-30"
+          />
           {children}
           <Toaster
             position="bottom-right"
             toastOptions={{
               style: {
-                background: '#FFF9F0',
-                color: '#252525',
-                border: '1px solid #E8DCC8',
+                background: '#FBF7F0',
+                color: '#261812',
+                border: '1px solid #E8DAC0',
               },
             }}
           />

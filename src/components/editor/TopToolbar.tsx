@@ -153,8 +153,8 @@ export function TopToolbar({
           )}
           {saveStatus === 'saved' && (
             <>
-              <CheckCircle2 className="h-3.5 w-3.5 text-forest" />
-              <span>Saved</span>
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+              <span className="text-emerald-700 font-medium">Saved</span>
             </>
           )}
           {saveStatus === 'unsaved' && (
@@ -174,8 +174,8 @@ export function TopToolbar({
         <span className="inline-flex items-center gap-1.5 text-[11px] font-medium">
           {connectionStatus === 'connected' ? (
             <>
-              <Wifi className="h-3.5 w-3.5 text-forest" />
-              <span className="text-forest">Live Sync Active</span>
+              <Wifi className="h-3.5 w-3.5 text-emerald-600" />
+              <span className="text-emerald-700">Live Sync Active</span>
             </>
           ) : connectionStatus === 'reconnecting' ||
             connectionStatus === 'connecting' ? (

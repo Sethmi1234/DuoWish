@@ -1,8 +1,8 @@
-# CardTogether ❤️
+# DuoWish ❤️
 
 **Create something beautiful, together.**
 
-CardTogether is a real-time collaborative greeting card design platform built for couples, friends, and loved ones separated by distance. Two people can open the same private design room, see each other's live cursors and active page presence, add photos, personal wishes, and Christmas illustrations simultaneously, hide a secret wax-seal message, wrap the finished card in an interactive digital envelope, and export print-ready PNGs or multi-page PDFs.
+DuoWish is a real-time collaborative greeting card design platform built for couples, friends, and loved ones separated by distance. Two people can open the same private design room, see each other's live cursors and active page presence, add photos, personal wishes, and Christmas illustrations simultaneously, hide a secret wax-seal message, wrap the finished card in an interactive digital envelope, and export print-ready PNGs or multi-page PDFs.
 
 The initial release focuses on **Christmas cards** across 6 categories (*Romantic, Cute, Minimal, Traditional, Funny, Photo*) with an extensible `OccasionType` architecture ready for *Valentine's Day, Anniversaries, Birthdays, and Weddings*.
 
@@ -113,7 +113,7 @@ src/
 ### 2. Liveblocks Setup
 1. Create a project at [Liveblocks](https://liveblocks.io/).
 2. Copy the **Secret key** (`sk_dev_...` or `sk_prod_...`) into `LIVEBLOCKS_SECRET_KEY`.
-3. CardTogether authorizes room access server-side in `/api/liveblocks-auth` after verifying that the authenticated user is either the card owner or an invited collaborator in MongoDB.
+3. DuoWish authorizes room access server-side in `/api/liveblocks-auth` after verifying that the authenticated user is either the card owner or an invited collaborator in MongoDB.
 
 ### 3. Cloudinary Setup
 1. Create a free account at [Cloudinary](https://cloudinary.com/).

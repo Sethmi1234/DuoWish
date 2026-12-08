@@ -16,7 +16,7 @@ export function sanitizeFilename(name: string): string {
       .trim()
       .toLowerCase()
       .replace(/[^a-z0-9-_]+/g, '-')
-      .replace(/^-+|-+$/g, '') || 'cardtogether-card'
+      .replace(/^-+|-+$/g, '') || 'duowish-card'
   );
 }
 
