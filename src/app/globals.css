@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 100% 97%; /* Warm Cream #FFF9F0 */
+    --foreground: 0 0% 15%; /* Dark Charcoal #252525 */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 15%;
+    --primary: 347 53% 32%; /* Deep Burgundy #7B2638 */
+    --primary-foreground: 36 100% 97%;
+    --secondary: 161 54% 19%; /* Forest Green #174C3B */
+    --secondary-foreground: 36 100% 97%;
+    --muted: 36 38% 92%;
+    --muted-foreground: 20 6% 36%;
+    --accent: 38 58% 62%; /* Champagne Gold #D6AD65 */
+    --accent-foreground: 0 0% 15%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 34 30% 87%;
+    --input: 34 30% 87%;
+    --ring: 347 53% 32%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-sans antialiased selection:bg-burgundy/15 selection:text-burgundy;
+  }
+}
+
+/* Subtle studio grid background for the card editor workspace */
+.editor-workspace-grid {
+  background-color: #f4eee4;
+  background-image:
+    radial-gradient(rgba(123, 38, 56, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(23, 76, 59, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Custom slim scrollbars for sidebars */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(123, 38, 56, 0.18);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 38, 56, 0.35);
+}
+
+/* Wax seal metallic shimmer */
+.wax-seal-gradient {
+  background: radial-gradient(circle at 30% 30%, #a1344b 0%, #7b2638 55%, #551624 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.25),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+    0 6px 16px rgba(85, 22, 36, 0.35);
+}

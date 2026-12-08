@@ -1,0 +1,268 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowLeft,
+  Undo2,
+  Redo2,
+  UserPlus,
+  Eye,
+  Download,
+  CheckCircle2,
+  Loader2,
+  AlertCircle,
+  Wifi,
+  WifiOff,
+  SlidersHorizontal,
+  PanelLeft,
+} from 'lucide-react';
+import { useEditorStore } from './EditorStoreContext';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { getInitials } from '@/lib/utils';
+
+interface TopToolbarProps {
+  onOpenInvite: () => void;
+  onOpenPreview: () => void;
+  onOpenExport: () => void;
+  onToggleLeftMobile?: () => void;
+  onToggleRightMobile?: () => void;
+}
+
+export function TopToolbar({
+  onOpenInvite,
+  onOpenPreview,
+  onOpenExport,
+  onToggleLeftMobile,
+  onToggleRightMobile,
+}: TopToolbarProps) {
+  const {
+    title,
+    updateTitle,
+    undo,
+    redo,
+    canUndo,
+    canRedo,
+    saveStatus,
+    saveNow,
+    connectionStatus,
+    others,
+  } = useEditorStore();
+
+  const [editingTitle, setEditingTitle] = useState(false);
+
+  return (
+    <header className="z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-white px-3 sm:px-4">
+      {/* Left: Back + Title + Undo/Redo */}
+      <div className="flex items-center gap-2 min-w-0">
+        {onToggleLeftMobile && (
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={onToggleLeftMobile}
+            className="lg:hidden"
+            title="Toggle tools"
+          >
+            <PanelLeft className="h-4 w-4" />
+          </Button>
+        )}
+
+        <Link
+          href="/dashboard"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-charcoal-muted hover:bg-cream-dark hover:text-charcoal"
+          title="Back to Dashboard"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span className="hidden sm:inline">Dashboard</span>
+        </Link>
+
+        <span className="h-5 w-px bg-border hidden sm:inline-block" />
+
+        {editingTitle ? (
+          <input
+            autoFocus
+            value={title}
+            onChange={(e) => updateTitle(e.target.value)}
+            onBlur={() => setEditingTitle(false)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === 'Escape') {
+                setEditingTitle(false);
+              }
+            }}
+            className="w-40 sm:w-56 rounded-md border border-burgundy/40 bg-cream px-2 py-1 text-sm font-serif font-semibold text-charcoal focus:outline-none"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setEditingTitle(true)}
+            className="max-w-[140px] sm:max-w-[230px] truncate rounded-md px-2 py-1 font-serif text-sm sm:text-base font-semibold text-charcoal hover:bg-cream-dark text-left"
+            title="Click to rename card"
+          >
+            {title}
+          </button>
+        )}
+
+        <div className="hidden sm:flex items-center gap-1 ml-1">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                onClick={undo}
+                disabled={!canUndo}
+                aria-label="Undo"
+              >
+                <Undo2 className="h-4 w-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Undo (Ctrl+Z)</TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                onClick={redo}
+                disabled={!canRedo}
+                aria-label="Redo"
+              >
+                <Redo2 className="h-4 w-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Redo (Ctrl+Y)</TooltipContent>
+          </Tooltip>
+        </div>
+      </div>
+
+      {/* Center: Save & Connection Status */}
+      <div className="hidden md:flex items-center gap-3 text-xs">
+        <button
+          type="button"
+          onClick={() => saveNow()}
+          className="inline-flex items-center gap-1.5 rounded-full bg-cream-dark/70 px-3 py-1 text-charcoal-muted hover:bg-cream-dark transition-colors"
+          title="Click to save now (Ctrl+S)"
+        >
+          {saveStatus === 'saving' && (
+            <>
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-burgundy" />
+              <span>Saving...</span>
+            </>
+          )}
+          {saveStatus === 'saved' && (
+            <>
+              <CheckCircle2 className="h-3.5 w-3.5 text-forest" />
+              <span>Saved</span>
+            </>
+          )}
+          {saveStatus === 'unsaved' && (
+            <>
+              <span className="h-2 w-2 rounded-full bg-gold" />
+              <span>Unsaved edits</span>
+            </>
+          )}
+          {saveStatus === 'error' && (
+            <>
+              <AlertCircle className="h-3.5 w-3.5 text-destructive" />
+              <span className="text-destructive">Save failed — Retry</span>
+            </>
+          )}
+        </button>
+
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium">
+          {connectionStatus === 'connected' ? (
+            <>
+              <Wifi className="h-3.5 w-3.5 text-forest" />
+              <span className="text-forest">Live Sync Active</span>
+            </>
+          ) : connectionStatus === 'reconnecting' ||
+            connectionStatus === 'connecting' ? (
+            <>
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-gold" />
+              <span className="text-charcoal-muted">Syncing...</span>
+            </>
+          ) : (
+            <>
+              <WifiOff className="h-3.5 w-3.5 text-charcoal-muted" />
+              <span className="text-charcoal-muted">Saved to Cloud DB</span>
+            </>
+          )}
+        </span>
+      </div>
+
+      {/* Right: Collaborators + Invite + Preview + Download */}
+      <div className="flex items-center gap-2">
+        {others.length > 0 && (
+          <div className="hidden sm:flex items-center -space-x-1.5 mr-1">
+            {others.slice(0, 3).map((partner) => (
+              <Tooltip key={partner.connectionId}>
+                <TooltipTrigger asChild>
+                  <div className="relative">
+                    <Avatar className="h-7 w-7 border-2 border-white">
+                      {partner.avatar && (
+                        <AvatarImage src={partner.avatar} alt={partner.name} />
+                      )}
+                      <AvatarFallback
+                        className="text-[10px]"
+                        style={{ backgroundColor: partner.color }}
+                      >
+                        {getInitials(partner.name)}
+                      </AvatarFallback>
+                    </Avatar>
+                    <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent>
+                  {partner.name} • Editing {partner.presence.activePage}
+                </TooltipContent>
+              </Tooltip>
+            ))}
+          </div>
+        )}
+
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onOpenInvite}
+          className="rounded-full h-8 px-3 text-xs border-forest/30 text-forest hover:bg-forest/5"
+        >
+          <UserPlus className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Invite Partner</span>
+        </Button>
+
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={onOpenPreview}
+          className="rounded-full h-8 px-3 text-xs"
+        >
+          <Eye className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Preview</span>
+        </Button>
+
+        <Button
+          size="sm"
+          onClick={onOpenExport}
+          className="rounded-full h-8 px-3.5 text-xs"
+        >
+          <Download className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Download</span>
+        </Button>
+
+        {onToggleRightMobile && (
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={onToggleRightMobile}
+            className="xl:hidden"
+            title="Properties"
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+          </Button>
+        )}
+      </div>
+    </header>
+  );
+}
