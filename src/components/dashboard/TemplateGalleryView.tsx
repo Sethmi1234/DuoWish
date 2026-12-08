@@ -9,7 +9,13 @@ import {
   Sparkles,
   Plus,
   Loader2,
-  Calendar,
+  Heart,
+  LayoutGrid,
+  Smile,
+  Minimize2,
+  TreePine,
+  Laugh,
+  Camera,
 } from 'lucide-react';
 import {
   ALL_TEMPLATES,
@@ -23,6 +29,19 @@ import { Badge } from '@/components/ui/badge';
 import type { CanvasElement, OccasionType } from '@/types/card';
 import type { TemplateCategory } from '@/types/template';
 import { cn } from '@/lib/utils';
+
+const CAT_ICONS: Record<
+  TemplateCategory | 'all',
+  React.ComponentType<{ className?: string }>
+> = {
+  all: LayoutGrid,
+  romantic: Heart,
+  cute: Smile,
+  minimal: Minimize2,
+  traditional: TreePine,
+  funny: Laugh,
+  photo: Camera,
+};
 
 export function TemplateGalleryView() {
   const router = useRouter();
@@ -101,186 +120,203 @@ export function TemplateGalleryView() {
 
   return (
     <div className="space-y-8">
-      {/* Header */}
+      {/* Header + Search */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <Badge variant="gold">Christmas 2026 Collection</Badge>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
-            Greeting Card Templates
+          <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-white">
+            Choose a Template
           </h1>
-          <p className="text-sm text-charcoal-muted max-w-xl">
-            Choose a curated holiday template with matching front and inside
-            spreads, or start with a blank canvas to craft something purely
-            yours.
+          <p className="text-sm text-white/75 max-w-xl">
+            Every design includes a matching Front Cover and Inside Spread, or
+            start with a fresh Blank Canvas to draw together.
           </p>
         </div>
 
-        <Button
-          variant="forest"
-          onClick={() => handleStartCard(null, 'Blank Christmas Card')}
-          disabled={creatingId !== null}
-          className="rounded-full px-6"
-        >
-          {creatingId === 'blank' ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Plus className="h-4 w-4" />
-          )}
-          Start With Blank Card
-        </Button>
-      </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="relative w-full sm:w-64">
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-white/60" />
+            <Input
+              placeholder="Search templates..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-9 rounded-full bg-white/10 border-white/20 text-white placeholder:text-white/55 focus-visible:border-gold"
+            />
+          </div>
 
-      {/* Occasion Switcher (extensible architecture) */}
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-white p-3">
-        <span className="inline-flex items-center gap-1.5 px-2 text-xs font-semibold text-charcoal-muted">
-          <Calendar className="h-3.5 w-3.5 text-burgundy" />
-          Occasion:
-        </span>
-        {OCCASIONS.map((occ) => (
-          <button
-            key={occ.id}
-            type="button"
-            disabled={!occ.available}
-            onClick={() => setSelectedOccasion(occ.id)}
-            className={cn(
-              'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
-              selectedOccasion === occ.id
-                ? 'bg-burgundy text-cream'
-                : occ.available
-                  ? 'bg-cream-dark text-charcoal hover:bg-cream-parchment'
-                  : 'bg-cream/60 text-charcoal-muted/50 cursor-not-allowed'
-            )}
-          >
-            {occ.label}
-            {!occ.available && (
-              <span className="text-[10px] opacity-75">(Soon)</span>
-            )}
-          </button>
-        ))}
-      </div>
-
-      {/* Search & Category Filter */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-wrap gap-2">
-          {TEMPLATE_CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setSelectedCategory(cat.id)}
-              className={cn(
-                'rounded-full px-3.5 py-1.5 text-xs font-medium transition-all',
-                selectedCategory === cat.id
-                  ? 'bg-forest text-cream shadow-sm'
-                  : 'border border-border bg-white text-charcoal-muted hover:text-burgundy'
-              )}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="relative w-full lg:w-72">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-charcoal-muted" />
-          <Input
-            placeholder="Search templates..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-9 rounded-full bg-white"
-          />
-        </div>
-      </div>
-
-      {/* Templates Grid */}
-      {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-white p-12 text-center space-y-3">
-          <p className="font-serif text-xl text-charcoal">
-            No matching templates found
-          </p>
-          <p className="text-sm text-charcoal-muted">
-            Try clearing your filter or start designing from a blank canvas.
-          </p>
           <Button
-            variant="outline"
-            onClick={() => {
-              setSearch('');
-              setSelectedCategory('all');
-            }}
+            variant="gold"
+            onClick={() => handleStartCard(null, 'Blank Christmas Card')}
+            disabled={creatingId !== null}
+            className="rounded-full px-5 font-semibold"
           >
-            Reset Filters
+            {creatingId === 'blank' ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Plus className="h-4 w-4" />
+            )}
+            Blank Card
           </Button>
         </div>
-      ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filtered.map((tpl) => {
-            const elements: CanvasElement[] = tpl.frontElements.map((el, i) => ({
-              ...el,
-              elementId: `${tpl.id}_prev_${i}`,
-            }));
-            const isLoading = creatingId === tpl.id;
-            return (
-              <div
-                key={tpl.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-1 hover:shadow-card"
-              >
-                <div className="relative overflow-hidden bg-cream-dark">
-                  <StaticCardRenderer
-                    background={tpl.frontBackground}
-                    elements={elements}
-                  />
-                  <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-charcoal/60 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                    <Button
-                      size="sm"
-                      onClick={() => handleStartCard(tpl.id, tpl.name)}
-                      disabled={creatingId !== null}
-                      className="w-full rounded-full"
-                    >
-                      {isLoading ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      ) : (
-                        <Sparkles className="h-3.5 w-3.5 text-gold" />
-                      )}
-                      Use This Template
-                    </Button>
-                  </div>
-                </div>
+      </div>
 
-                <div className="flex flex-1 flex-col justify-between p-4 gap-3">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-serif text-base font-semibold text-charcoal truncate">
-                        {tpl.name}
-                      </h3>
-                      <Badge variant="outline" className="capitalize shrink-0">
-                        {tpl.category}
-                      </Badge>
-                    </div>
-                    <p className="mt-1 text-xs text-charcoal-muted line-clamp-2">
-                      {tpl.subtitle}
-                    </p>
-                  </div>
-
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => handleStartCard(tpl.id, tpl.name)}
-                    disabled={creatingId !== null}
-                    className="w-full rounded-xl"
-                  >
-                    {isLoading ? (
-                      <>
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        Creating...
-                      </>
-                    ) : (
-                      'Customize Together'
+      {/* Sidebar Categories + Grid */}
+      <div className="grid gap-8 lg:grid-cols-12 items-start">
+        {/* Left Category Sidebar */}
+        <aside className="lg:col-span-3 space-y-5 rounded-2xl border border-gold/25 bg-white/[0.06] p-4 shadow-card backdrop-blur-md">
+          <div className="space-y-1.5">
+            <p className="px-2 text-xs font-semibold uppercase tracking-wider text-gold">
+              Categories
+            </p>
+            <div className="flex lg:flex-col flex-wrap gap-1">
+              {TEMPLATE_CATEGORIES.map((cat) => {
+                const Icon = CAT_ICONS[cat.id];
+                const active = selectedCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.id)}
+                    className={cn(
+                      'flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all text-left',
+                      active
+                        ? 'bg-burgundy text-white shadow-sm ring-1 ring-gold/40'
+                        : 'text-white/75 hover:bg-white/10 hover:text-white'
                     )}
-                  </Button>
-                </div>
-              </div>
-            );
-          })}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span>{cat.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-2 border-t border-white/15 pt-4">
+            <p className="px-2 text-xs font-semibold uppercase tracking-wider text-gold">
+              Occasions
+            </p>
+            <div className="flex flex-wrap gap-1.5 px-1">
+              {OCCASIONS.map((occ) => (
+                <button
+                  key={occ.id}
+                  type="button"
+                  disabled={!occ.available}
+                  onClick={() => setSelectedOccasion(occ.id)}
+                  className={cn(
+                    'rounded-full px-3 py-1 text-[11px] font-medium transition-colors',
+                    selectedOccasion === occ.id
+                      ? 'bg-gold text-charcoal font-semibold'
+                      : occ.available
+                        ? 'bg-white/10 text-white/80'
+                        : 'bg-white/5 text-white/35 cursor-not-allowed'
+                  )}
+                >
+                  {occ.label}
+                  {!occ.available && ' • Soon'}
+                </button>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        {/* Right Template Grid */}
+        <div className="lg:col-span-9">
+          {filtered.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-border bg-white p-12 text-center space-y-3">
+              <p className="font-serif text-2xl text-charcoal">
+                No matching templates found
+              </p>
+              <p className="text-sm text-charcoal-muted">
+                Try clearing your filter or start designing from a blank canvas.
+              </p>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setSearch('');
+                  setSelectedCategory('all');
+                }}
+              >
+                Reset Filters
+              </Button>
+            </div>
+          ) : (
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {filtered.map((tpl) => {
+                const elements: CanvasElement[] = tpl.frontElements.map(
+                  (el, i) => ({
+                    ...el,
+                    elementId: `${tpl.id}_prev_${i}`,
+                  })
+                );
+                const isLoading = creatingId === tpl.id;
+                return (
+                  <div
+                    key={tpl.id}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-1 hover:shadow-card"
+                  >
+                    <div className="relative overflow-hidden bg-cream-dark">
+                      <StaticCardRenderer
+                        background={tpl.frontBackground}
+                        elements={elements}
+                        className="transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-burgundy-velvet/75 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                        <Button
+                          size="sm"
+                          onClick={() => handleStartCard(tpl.id, tpl.name)}
+                          disabled={creatingId !== null}
+                          className="w-full rounded-full"
+                        >
+                          {isLoading ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <Sparkles className="h-3.5 w-3.5 text-gold" />
+                          )}
+                          Use This Template
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between p-4 gap-3">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="font-serif text-lg font-semibold text-charcoal truncate">
+                            {tpl.name}
+                          </h3>
+                          <Badge variant="outline" className="capitalize shrink-0">
+                            {tpl.category}
+                          </Badge>
+                        </div>
+                        <p className="mt-1 text-xs text-charcoal-muted line-clamp-2">
+                          {tpl.subtitle}
+                        </p>
+                      </div>
+
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => handleStartCard(tpl.id, tpl.name)}
+                        disabled={creatingId !== null}
+                        className="w-full rounded-full"
+                      >
+                        {isLoading ? (
+                          <>
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            Creating...
+                          </>
+                        ) : (
+                          'Customize Together'
+                        )}
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

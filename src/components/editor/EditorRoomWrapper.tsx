@@ -139,6 +139,53 @@ export function EditorRoomWrapper({
   liveblocksConfigured,
   children,
 }: EditorRoomWrapperProps) {
+  const initialStorage = useMemo<LiveStorage>(() => {
+    const initialFrontMap = new LiveMap<string, LiveObject<LiveElementRecord>>();
+    const initialInsideMap = new LiveMap<string, LiveObject<LiveElementRecord>>();
+    const initialFrontOrder: string[] = [];
+    const initialInsideOrder: string[] = [];
+
+    for (const el of initialCard.elements) {
+      if (el.page === 'front') {
+        initialFrontMap.set(el.elementId, new LiveObject(toLiveElement(el)));
+        initialFrontOrder.push(el.elementId);
+      } else {
+        initialInsideMap.set(el.elementId, new LiveObject(toLiveElement(el)));
+        initialInsideOrder.push(el.elementId);
+      }
+    }
+
+    return {
+      initialized: true,
+      title: initialCard.title,
+      frontBackground: new LiveObject(
+        toLiveBackground(initialCard.frontDesign.background)
+      ),
+      insideBackground: new LiveObject(
+        toLiveBackground(initialCard.insideDesign.background)
+      ),
+      frontElements: initialFrontMap,
+      frontOrder: new LiveList(initialFrontOrder),
+      insideElements: initialInsideMap,
+      insideOrder: new LiveList(initialInsideOrder),
+      secretMessage: new LiveObject({ ...initialCard.coupleFeatures.secretMessage }),
+      envelope: new LiveObject({ ...initialCard.coupleFeatures.envelope }),
+      wishes: new LiveList(
+        initialCard.coupleFeatures.wishes.map((w) => new LiveObject({ ...w }))
+      ),
+      memories: new LiveList(
+        initialCard.coupleFeatures.memories.map(
+          (m) =>
+            new LiveObject({
+              ...m,
+              dateLabel: m.dateLabel || '',
+            })
+        )
+      ),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialCard.id]);
+
   if (!liveblocksConfigured) {
     return (
       <LocalFallbackEditorStore
@@ -149,50 +196,6 @@ export function EditorRoomWrapper({
       </LocalFallbackEditorStore>
     );
   }
-
-  const initialFrontMap = new LiveMap<string, LiveObject<LiveElementRecord>>();
-  const initialInsideMap = new LiveMap<string, LiveObject<LiveElementRecord>>();
-  const initialFrontOrder: string[] = [];
-  const initialInsideOrder: string[] = [];
-
-  for (const el of initialCard.elements) {
-    if (el.page === 'front') {
-      initialFrontMap.set(el.elementId, new LiveObject(toLiveElement(el)));
-      initialFrontOrder.push(el.elementId);
-    } else {
-      initialInsideMap.set(el.elementId, new LiveObject(toLiveElement(el)));
-      initialInsideOrder.push(el.elementId);
-    }
-  }
-
-  const initialStorage: LiveStorage = {
-    initialized: true,
-    title: initialCard.title,
-    frontBackground: new LiveObject(
-      toLiveBackground(initialCard.frontDesign.background)
-    ),
-    insideBackground: new LiveObject(
-      toLiveBackground(initialCard.insideDesign.background)
-    ),
-    frontElements: initialFrontMap,
-    frontOrder: new LiveList(initialFrontOrder),
-    insideElements: initialInsideMap,
-    insideOrder: new LiveList(initialInsideOrder),
-    secretMessage: new LiveObject({ ...initialCard.coupleFeatures.secretMessage }),
-    envelope: new LiveObject({ ...initialCard.coupleFeatures.envelope }),
-    wishes: new LiveList(
-      initialCard.coupleFeatures.wishes.map((w) => new LiveObject({ ...w }))
-    ),
-    memories: new LiveList(
-      initialCard.coupleFeatures.memories.map(
-        (m) =>
-          new LiveObject({
-            ...m,
-            dateLabel: m.dateLabel || '',
-          })
-      )
-    ),
-  };
 
   return (
     <RoomProvider

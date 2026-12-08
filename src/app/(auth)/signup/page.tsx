@@ -7,6 +7,7 @@ import { signIn } from 'next-auth/react';
 import { toast } from 'sonner';
 import { Loader2, Mail, Lock, User, ArrowRight, Sparkles } from 'lucide-react';
 import { BrandLogo } from '@/components/shared/BrandLogo';
+import { SnowfallOverlay } from '@/components/shared/SnowfallOverlay';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -59,7 +60,7 @@ function SignupContent() {
         return;
       }
 
-      toast.success('Welcome to CardTogether!');
+      toast.success('Welcome to DuoWish!');
       router.push(callbackUrl);
       router.refresh();
     } catch {
@@ -70,17 +71,17 @@ function SignupContent() {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-12 bg-cream">
-      <div className="lg:col-span-6 flex flex-col justify-between p-6 sm:p-10 lg:p-14">
+      <div className="lg:col-span-6 flex flex-col justify-between p-6 sm:p-10 lg:p-14 bg-white">
         <BrandLogo href="/" />
 
         <div className="mx-auto w-full max-w-md space-y-6 py-10">
           <div className="space-y-2">
-            <h1 className="font-serif text-3xl font-semibold text-charcoal">
+            <h1 className="font-serif text-4xl font-semibold text-charcoal">
               Create your studio
             </h1>
             <p className="text-sm text-charcoal-muted">
               Start crafting heartfelt Christmas cards with your partner or
-              friends.
+              loved ones.
             </p>
           </div>
 
@@ -144,7 +145,7 @@ function SignupContent() {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full h-11 rounded-xl"
+              className="w-full h-11 rounded-full"
             >
               {loading ? (
                 <>
@@ -180,37 +181,44 @@ function SignupContent() {
         </p>
       </div>
 
-      {/* Right Editorial Panel */}
-      <div className="hidden lg:flex lg:col-span-6 relative overflow-hidden bg-burgundy p-12 text-cream flex-col justify-between">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-gold/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-forest/45 blur-3xl" />
+      {/* Right Velvet Crimson Panel */}
+      <div className="hidden lg:flex lg:col-span-6 relative overflow-hidden velvet-crimson-bg p-12 text-white flex-col justify-between">
+        <SnowfallOverlay density="festive" tone="light" />
 
-        <div className="relative flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-[0.2em]">
+        <div className="relative z-10 flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-[0.2em]">
           <Sparkles className="h-4 w-4" />
-          CardTogether Studio
+          DuoWish Studio
         </div>
 
-        <div className="relative max-w-lg space-y-4">
-          <h2 className="font-serif text-4xl font-semibold leading-tight">
+        <div className="relative z-10 max-w-lg space-y-5">
+          <div className="mx-auto max-w-[270px] overflow-hidden rounded-2xl ring-1 ring-gold/40 shadow-card">
+            <img
+              src="/images/couple-cozy-eve.jpg"
+              alt="Happy couple celebrating Christmas Eve together"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <h2 className="font-serif text-4xl font-semibold leading-tight text-center">
             Two hearts, one shared canvas.
           </h2>
-          <p className="text-sm leading-relaxed text-cream/85">
-            Design the front cover and inside spread simultaneously, add personal
-            wishes, upload couple photos, and export print-ready keepsakes.
+          <p className="text-sm leading-relaxed text-white/80 text-center">
+            Design the front cover and inside spread simultaneously, sketch
+            doodles together, upload couple photos, and seal it in a crimson
+            envelope.
           </p>
         </div>
 
-        <div className="relative grid grid-cols-2 gap-4">
-          <div className="rounded-xl border border-gold/25 bg-white/10 p-4">
-            <p className="font-serif text-lg text-gold">8+ Templates</p>
-            <p className="text-xs text-cream/80 mt-1">
-              Romantic, minimal, cute & photo Christmas cards
+        <div className="relative z-10 grid grid-cols-2 gap-4">
+          <div className="rounded-2xl border border-gold/25 bg-white/10 p-4 backdrop-blur-sm">
+            <p className="font-serif text-xl text-gold">16 Templates</p>
+            <p className="text-xs text-white/80 mt-1">
+              Romantic, cute, minimal &amp; photo Christmas cards
             </p>
           </div>
-          <div className="rounded-xl border border-gold/25 bg-white/10 p-4">
-            <p className="font-serif text-lg text-gold">Live Sync</p>
-            <p className="text-xs text-cream/80 mt-1">
-              Instant element updates & live partner cursors
+          <div className="rounded-2xl border border-gold/25 bg-white/10 p-4 backdrop-blur-sm">
+            <p className="font-serif text-xl text-gold">Live Sync</p>
+            <p className="text-xs text-white/80 mt-1">
+              Instant element updates &amp; live partner cursors
             </p>
           </div>
         </div>

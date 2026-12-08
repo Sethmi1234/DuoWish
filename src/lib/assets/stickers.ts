@@ -380,6 +380,134 @@ const RAW_STICKERS: Omit<StickerAsset, 'dataUri'>[] = [
       <circle cx="98" cy="44" r="11" fill="#FFF9F0" stroke="#E8DCC8" stroke-width="2"/>
     </svg>`,
   },
+  {
+    id: 'snowglobe-couple',
+    name: 'Winter Snowglobe',
+    category: 'romantic',
+    defaultWidth: 220,
+    defaultHeight: 240,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 240" fill="none">
+      <circle cx="110" cy="96" r="82" fill="#DCEAF0" fill-opacity="0.22" stroke="#D6AD65" stroke-width="3"/>
+      <path d="M40 132 Q110 118 180 132 A82 82 0 0 1 40 132 Z" fill="#FFF9F0"/>
+      <polygon points="74,78 52,126 96,126" fill="#174C3B"/>
+      <polygon points="146,84 126,126 166,126" fill="#1E5F4A"/>
+      <path d="M110 114 C110 114 90 100 90 86 C90 77 97 72 103 72 C107 72 109 75 110 78 C111 75 113 72 117 72 C123 72 130 77 130 86 C130 100 110 114 110 114 Z" fill="#7B2638"/>
+      <circle cx="72" cy="52" r="2.5" fill="#FFF9F0"/>
+      <circle cx="145" cy="54" r="3" fill="#FFF9F0"/>
+      <circle cx="110" cy="38" r="2.5" fill="#D6AD65"/>
+      <circle cx="58" cy="84" r="2" fill="#FFF9F0"/>
+      <circle cx="162" cy="88" r="2" fill="#FFF9F0"/>
+      <path d="M56 172 H164 L176 212 H44 Z" fill="#7B2638" stroke="#D6AD65" stroke-width="2"/>
+      <rect x="64" y="186" width="92" height="14" rx="4" fill="#D6AD65"/>
+    </svg>`,
+  },
+  {
+    id: 'candlelight-trio',
+    name: 'Glowing Holiday Candles',
+    category: 'romantic',
+    defaultWidth: 180,
+    defaultHeight: 200,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 200" fill="none">
+      <circle cx="90" cy="38" r="28" fill="#D6AD65" opacity="0.18"/>
+      <circle cx="48" cy="64" r="20" fill="#D6AD65" opacity="0.15"/>
+      <circle cx="132" cy="68" r="20" fill="#D6AD65" opacity="0.15"/>
+      <!-- Center Candle -->
+      <rect x="76" y="64" width="28" height="106" rx="5" fill="#FFF9F0" stroke="#E8DCC8" stroke-width="1.5"/>
+      <path d="M90 28 C96 38, 97 48, 90 52 C83 48, 84 38, 90 28 Z" fill="#E8B949"/>
+      <path d="M90 36 C93 42, 93 47, 90 50 C87 47, 87 42, 90 36 Z" fill="#FFF7D6"/>
+      <!-- Left Candle -->
+      <rect x="36" y="88" width="24" height="82" rx="4" fill="#F5EBDC" stroke="#D6AD65" stroke-width="1.5"/>
+      <path d="M48 56 C53 64, 54 72, 48 76 C42 72, 43 64, 48 56 Z" fill="#E8B949"/>
+      <!-- Right Candle -->
+      <rect x="120" y="94" width="24" height="76" rx="4" fill="#F5EBDC" stroke="#D6AD65" stroke-width="1.5"/>
+      <path d="M132 62 C137 70, 138 78, 132 82 C126 78, 127 70, 132 62 Z" fill="#E8B949"/>
+      <!-- Holly Base -->
+      <ellipse cx="90" cy="172" rx="68" ry="12" fill="#174C3B"/>
+      <circle cx="68" cy="170" r="5" fill="#7B2638"/>
+      <circle cx="90" cy="174" r="5" fill="#7B2638"/>
+      <circle cx="112" cy="170" r="5" fill="#7B2638"/>
+    </svg>`,
+  },
+  {
+    id: 'gingerbread-duo',
+    name: 'Gingerbread Couple',
+    category: 'classics',
+    defaultWidth: 220,
+    defaultHeight: 170,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" fill="none">
+      <!-- Left Gingerbread -->
+      <circle cx="68" cy="44" r="24" fill="#A66B3E"/>
+      <path d="M32 84 C32 70, 104 70, 104 84 L96 146 C96 154, 80 154, 78 144 L72 118 L64 118 L58 144 C56 154, 40 154, 40 146 Z" fill="#A66B3E"/>
+      <circle cx="60" cy="40" r="3" fill="#FFF9F0"/>
+      <circle cx="76" cy="40" r="3" fill="#FFF9F0"/>
+      <path d="M60 50 Q68 58 76 50" stroke="#FFF9F0" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="68" cy="88" r="3.5" fill="#7B2638"/>
+      <circle cx="68" cy="102" r="3.5" fill="#174C3B"/>
+      <!-- Right Gingerbread -->
+      <circle cx="152" cy="44" r="24" fill="#B57748"/>
+      <path d="M116 84 C116 70, 188 70, 188 84 L180 146 C180 154, 164 154, 162 144 L156 118 L148 118 L142 144 C140 154, 124 154, 124 146 Z" fill="#B57748"/>
+      <circle cx="144" cy="40" r="3" fill="#FFF9F0"/>
+      <circle cx="160" cy="40" r="3" fill="#FFF9F0"/>
+      <path d="M144 50 Q152 58 160 50" stroke="#FFF9F0" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="152" cy="88" r="3.5" fill="#D6AD65"/>
+      <circle cx="152" cy="102" r="3.5" fill="#7B2638"/>
+      <!-- Shared Heart -->
+      <path d="M110 92 C110 92 94 80 94 70 C94 63 99 59 104 59 C107 59 109 61 110 64 C111 61 113 59 116 59 C121 59 126 63 126 70 C126 80 110 92 110 92 Z" fill="#C92A3E"/>
+    </svg>`,
+  },
+  {
+    id: 'candy-cane-heart',
+    name: 'Candy Cane Heart',
+    category: 'classics',
+    defaultWidth: 160,
+    defaultHeight: 160,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+      <path d="M80 132 L34 78 C18 58, 28 28, 52 28 C68 28, 78 40, 80 54" stroke="#FFF9F0" stroke-width="16" stroke-linecap="round"/>
+      <path d="M80 132 L126 78 C142 58, 132 28, 108 28 C92 28, 82 40, 80 54" stroke="#FFF9F0" stroke-width="16" stroke-linecap="round"/>
+      <path d="M80 132 L34 78 C18 58, 28 28, 52 28 C68 28, 78 40, 80 54" stroke="#C92A3E" stroke-width="14" stroke-linecap="round" stroke-dasharray="10 12"/>
+      <path d="M80 132 L126 78 C142 58, 132 28, 108 28 C92 28, 82 40, 80 54" stroke="#C92A3E" stroke-width="14" stroke-linecap="round" stroke-dasharray="10 12"/>
+      <circle cx="80" cy="128" r="9" fill="#D6AD65"/>
+    </svg>`,
+  },
+  {
+    id: 'gold-ornament-bauble',
+    name: 'Gold Foil Ornament',
+    category: 'classics',
+    defaultWidth: 130,
+    defaultHeight: 170,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 170" fill="none">
+      <line x1="65" y1="0" x2="65" y2="34" stroke="#D6AD65" stroke-width="2.5"/>
+      <rect x="53" y="34" width="24" height="14" rx="4" fill="#B68B42"/>
+      <circle cx="65" cy="100" r="52" fill="#D6AD65"/>
+      <circle cx="65" cy="100" r="44" stroke="#FFF9F0" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path d="M65 68 L72 90 L94 96 L72 102 L65 124 L58 102 L36 96 L58 90 Z" fill="#FFF9F0"/>
+    </svg>`,
+  },
+  {
+    id: 'evergreen-berry-wreath',
+    name: 'Evergreen Berry Wreath',
+    category: 'botanical',
+    defaultWidth: 320,
+    defaultHeight: 320,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+      <circle cx="140" cy="140" r="96" stroke="#174C3B" stroke-width="28"/>
+      <circle cx="140" cy="140" r="96" stroke="#226851" stroke-width="14" stroke-dasharray="18 14"/>
+      <circle cx="140" cy="140" r="78" stroke="#D6AD65" stroke-width="2" stroke-dasharray="6 6"/>
+      <circle cx="94" cy="56" r="6" fill="#C92A3E"/>
+      <circle cx="186" cy="56" r="6" fill="#C92A3E"/>
+      <circle cx="52" cy="122" r="6" fill="#C92A3E"/>
+      <circle cx="228" cy="122" r="6" fill="#C92A3E"/>
+      <circle cx="66" cy="192" r="6" fill="#C92A3E"/>
+      <circle cx="214" cy="192" r="6" fill="#C92A3E"/>
+      <circle cx="140" cy="44" r="6" fill="#D6AD65"/>
+      <!-- Bottom Burgundy Ribbon Bow -->
+      <path d="M138 232 L112 270 L126 264 L138 238 Z" fill="#631D2C"/>
+      <path d="M142 232 L168 270 L154 264 L142 238 Z" fill="#631D2C"/>
+      <path d="M138 228 C114 202, 86 212, 92 234 C98 252, 126 238, 138 228 Z" fill="#7B2638"/>
+      <path d="M142 228 C166 202, 194 212, 188 234 C182 252, 154 238, 142 228 Z" fill="#943247"/>
+      <circle cx="140" cy="228" r="8" fill="#D6AD65"/>
+    </svg>`,
+  },
 ];
 
 export const STICKER_ASSETS: StickerAsset[] = RAW_STICKERS.map((s) => ({
