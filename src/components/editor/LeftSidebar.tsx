@@ -14,6 +14,7 @@ import {
   Loader2,
   Search,
   Pencil,
+  Plus,
   X,
 } from 'lucide-react';
 import { useEditorStore } from './EditorStoreContext';
@@ -29,6 +30,7 @@ import {
 import { BACKGROUND_PRESETS } from '@/lib/assets/backgrounds';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   Dialog,
@@ -107,19 +109,28 @@ export function LeftSidebar({ onClose }: { onClose?: () => void } = {}) {
   const {
     activePage,
     addElement,
+    selectedElement,
+    setSelectedElementId,
+    updateElement,
     updateBackground,
     currentBackground,
     applyTemplate,
     setIsDrawingMode,
   } = useEditorStore();
 
-  const [activeTab, setActiveTab] = useState<LeftTab>('stickers');
+  const [activeTab, setActiveTab] = useState<LeftTab>('text');
   const [templateCat, setTemplateCat] = useState<TemplateCategory | 'all'>('all');
   const [stickerCat, setStickerCat] = useState<StickerCategory | 'all'>('all');
   const [stickerSearch, setStickerSearch] = useState('');
   const [pendingTemplate, setPendingTemplate] = useState<CardTemplate | null>(
     null
   );
+
+  // Custom text composer state
+  const [customText, setCustomText] = useState('');
+  const [customFont, setCustomFont] = useState('Playfair Display');
+  const [customSize, setCustomSize] = useState(34);
+  const [customColor, setCustomColor] = useState<string | null>(null);
 
   // Photos state
   const [uploadedPhotos, setUploadedPhotos] = useState<UploadedPhotoItem[]>([]);
@@ -421,26 +432,208 @@ export function LeftSidebar({ onClose }: { onClose?: () => void } = {}) {
             <div className="space-y-4">
               <div>
                 <h3 className="font-serif text-base font-semibold text-charcoal">
-                  Typography & Wishes
+                  Typography &amp; Wishes
                 </h3>
                 <p className="text-[11px] text-charcoal-muted">
-                  Click any style to drop text onto your{' '}
-                  <span className="font-semibold">{activePage}</span> page.
+                  Type your own message below to add it to your{' '}
+                  <span className="font-semibold">{activePage}</span> page, or
+                  tap any text on the card to edit it live.
                 </p>
               </div>
 
-              <div className="space-y-2">
+              {/* Live Editor for Currently Selected Text */}
+              {selectedElement?.type === 'text' && (
+                <div className="rounded-2xl border border-burgundy/40 bg-burgundy/5 p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-burgundy">
+                      <Type className="h-3.5 w-3.5" />
+                      Editing Selected Text
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedElementId(null)}
+                      className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold text-charcoal-muted border border-border hover:text-burgundy"
+                    >
+                      Done
+                    </button>
+                  </div>
+                  <Textarea
+                    rows={3}
+                    value={selectedElement.content.text || ''}
+                    onChange={(e) =>
+                      updateElement(selectedElement.elementId, {
+                        content: {
+                          ...selectedElement.content,
+                          text: e.target.value,
+                        },
+                      })
+                    }
+                    placeholder="Type directly to update text on the card..."
+                    className="bg-white text-xs border-burgundy/30 focus-visible:border-burgundy"
+                  />
+                </div>
+              )}
+
+              {/* Direct Custom Text Composer */}
+              <div className="rounded-2xl border border-gold/45 bg-cream/70 p-3.5 space-y-3 shadow-sm">
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="custom-card-text"
+                    className="text-xs font-semibold text-charcoal"
+                  >
+                    Write Your Message
+                  </label>
+                  <Textarea
+                    id="custom-card-text"
+                    rows={3}
+                    value={customText}
+                    onChange={(e) => setCustomText(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                        e.preventDefault();
+                        if (!customText.trim()) return;
+                        addTextPreset(
+                          customText.trim(),
+                          customFont,
+                          customSize,
+                          customColor || textContrastDefault,
+                          customSize >= 48 ? 'bold' : 'normal'
+                        );
+                        setCustomText('');
+                        toast.success('Text added! Drag to position or tap Edit Text.');
+                        onClose?.();
+                      }
+                    }}
+                    placeholder="Type your Christmas wish, partner's name, or love note here..."
+                    className="bg-white text-xs border-gold/40 focus-visible:border-burgundy resize-none"
+                  />
+                </div>
+
+                {/* Font Style Pills */}
+                <div className="grid grid-cols-4 gap-1">
+                  {(
+                    [
+                      { label: 'Serif', font: 'Playfair Display' },
+                      { label: 'Script', font: 'Great Vibes' },
+                      { label: 'Cozy', font: 'Lora' },
+                      { label: 'Modern', font: 'Montserrat' },
+                    ] as const
+                  ).map((f) => (
+                    <button
+                      key={f.font}
+                      type="button"
+                      onClick={() => setCustomFont(f.font)}
+                      className={cn(
+                        'rounded-lg border px-1.5 py-1 text-[10px] font-semibold transition-all',
+                        customFont === f.font
+                          ? 'border-burgundy bg-burgundy text-white shadow-sm'
+                          : 'border-border bg-white text-charcoal-muted hover:border-burgundy/40'
+                      )}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Size + Quick Colors Row */}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1">
+                    {(
+                      [
+                        { label: 'S', size: 22 },
+                        { label: 'M', size: 34 },
+                        { label: 'L', size: 52 },
+                      ] as const
+                    ).map((s) => (
+                      <button
+                        key={s.label}
+                        type="button"
+                        onClick={() => setCustomSize(s.size)}
+                        className={cn(
+                          'h-6 w-6 rounded-md border text-[10px] font-bold transition-colors',
+                          customSize === s.size
+                            ? 'border-burgundy bg-burgundy/10 text-burgundy'
+                            : 'border-border bg-white text-charcoal-muted hover:text-charcoal'
+                        )}
+                        title={`Text size ${s.size}px`}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-1">
+                    {['#252525', '#FFF9F0', '#D6AD65', '#B91C2B', '#174C3B'].map(
+                      (c) => {
+                        const activeColor = customColor || textContrastDefault;
+                        return (
+                          <button
+                            key={c}
+                            type="button"
+                            onClick={() => setCustomColor(c)}
+                            className={cn(
+                              'h-5 w-5 rounded-full border transition-transform',
+                              activeColor.toLowerCase() === c.toLowerCase()
+                                ? 'scale-110 ring-2 ring-burgundy ring-offset-1 border-white'
+                                : 'border-black/20 hover:scale-105'
+                            )}
+                            style={{ backgroundColor: c }}
+                            title={`Text color ${c}`}
+                          />
+                        );
+                      }
+                    )}
+                    <input
+                      type="color"
+                      value={customColor || textContrastDefault}
+                      onChange={(e) => setCustomColor(e.target.value)}
+                      className="h-5 w-5 cursor-pointer rounded-full border border-border bg-transparent p-0"
+                      title="Pick custom text color"
+                    />
+                  </div>
+                </div>
+
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={!customText.trim()}
+                  onClick={() => {
+                    if (!customText.trim()) return;
+                    addTextPreset(
+                      customText.trim(),
+                      customFont,
+                      customSize,
+                      customColor || textContrastDefault,
+                      customSize >= 48 ? 'bold' : 'normal'
+                    );
+                    setCustomText('');
+                    toast.success('Text added! Drag to position or tap Edit Text.');
+                    onClose?.();
+                  }}
+                  className="w-full rounded-full bg-gradient-to-r from-burgundy to-burgundy-deep text-xs font-semibold text-white shadow-ruby hover:from-burgundy-hover hover:to-burgundy-deep"
+                >
+                  <Plus className="h-3.5 w-3.5 text-gold" />
+                  Add Text to Card
+                </Button>
+              </div>
+
+              {/* Quick Style Presets */}
+              <div className="space-y-2 pt-1 border-t border-border">
+                <p className="text-xs font-semibold text-charcoal">
+                  Quick Style Presets
+                </p>
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
                     addTextPreset(
                       'Merry Christmas',
                       'Playfair Display',
                       54,
                       textContrastDefault,
                       'bold'
-                    )
-                  }
+                    );
+                    onClose?.();
+                  }}
                   className="w-full rounded-xl border border-border bg-cream/50 p-3 text-left hover:border-burgundy"
                 >
                   <span className="font-serif text-xl font-bold text-charcoal">
@@ -450,15 +643,16 @@ export function LeftSidebar({ onClose }: { onClose?: () => void } = {}) {
 
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
                     addTextPreset(
                       'One I Love',
                       'Great Vibes',
                       66,
                       '#D6AD65',
                       'normal'
-                    )
-                  }
+                    );
+                    onClose?.();
+                  }}
                   className="w-full rounded-xl border border-border bg-cream/50 p-3 text-left hover:border-burgundy"
                 >
                   <span className="font-script text-3xl text-burgundy">
@@ -468,15 +662,16 @@ export function LeftSidebar({ onClose }: { onClose?: () => void } = {}) {
 
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
                     addTextPreset(
                       'With all my love this winter season.',
                       'Lora',
                       24,
                       textContrastDefault,
                       'normal'
-                    )
-                  }
+                    );
+                    onClose?.();
+                  }}
                   className="w-full rounded-xl border border-border bg-cream/50 p-3 text-left hover:border-burgundy"
                 >
                   <span className="font-lora text-sm text-charcoal">
@@ -493,9 +688,10 @@ export function LeftSidebar({ onClose }: { onClose?: () => void } = {}) {
                   <button
                     key={i}
                     type="button"
-                    onClick={() =>
-                      addTextPreset(msg, 'Lora', 22, textContrastDefault)
-                    }
+                    onClick={() => {
+                      addTextPreset(msg, 'Lora', 22, textContrastDefault);
+                      onClose?.();
+                    }}
                     className="w-full rounded-lg border border-border/80 bg-white px-3 py-2 text-left text-xs text-charcoal-muted hover:border-forest hover:text-charcoal"
                   >
                     “{msg}”

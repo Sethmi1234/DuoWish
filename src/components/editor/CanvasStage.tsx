@@ -24,6 +24,7 @@ import {
   Image as ImageIcon,
   Pencil,
   Check,
+  Type,
 } from 'lucide-react';
 import { useEditorStore } from './EditorStoreContext';
 import { CanvasElementNode } from './CanvasElementNode';
@@ -539,6 +540,33 @@ export function CanvasStage({
             )}
           </button>
         </div>
+
+        {!isDrawingMode && selectedElement?.type === 'text' && !editingTextId && (
+          <button
+            type="button"
+            onClick={() =>
+              startTextEdit(
+                selectedElement.elementId,
+                selectedElement.content.text || ''
+              )
+            }
+            className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gradient-to-r from-burgundy to-burgundy-deep px-3.5 py-1.5 text-xs font-semibold text-white shadow-card transition-transform hover:scale-[1.02]"
+          >
+            <Type className="h-3.5 w-3.5 text-gold" />
+            Edit Text
+          </button>
+        )}
+
+        {editingTextId && (
+          <button
+            type="button"
+            onClick={commitTextEdit}
+            className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-forest px-3.5 py-1.5 text-xs font-semibold text-cream shadow-card hover:bg-forest-hover"
+          >
+            <Check className="h-3.5 w-3.5 text-gold" />
+            Done Typing
+          </button>
+        )}
 
         {isDrawingMode && (
           <div className="flex items-center gap-2 rounded-full border border-burgundy/30 bg-white/95 px-3 py-1 text-xs shadow-soft backdrop-blur">

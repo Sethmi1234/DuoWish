@@ -9,6 +9,7 @@ import {
   Sparkles,
   User,
   LogOut,
+  LogIn,
   Menu,
   X,
   Plus,
@@ -112,46 +113,79 @@ export function DashboardShell({ children, onCreateNew }: DashboardShellProps) {
         </p>
 
         <div className="space-y-1.5 border-t border-white/15 pt-3">
-          <Link
-            href="/profile"
-            onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-white/10 transition-colors"
-          >
-            <Avatar className="h-9 w-9 border-white/30">
-              {session?.user?.avatarUrl && (
-                <AvatarImage
-                  src={session.user.avatarUrl}
-                  alt={session.user.name || ''}
-                />
-              )}
-              <AvatarFallback
-                className="text-xs text-white"
-                style={{
-                  backgroundColor: session?.user?.partnerColor || '#B91C2B',
-                }}
+          {session?.user ? (
+            <>
+              <Link
+                href="/profile"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-white/10 transition-colors"
               >
-                {getInitials(session?.user?.name)}
-              </AvatarFallback>
-            </Avatar>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-semibold text-white">
-                {session?.user?.name || 'Creator'}
-              </p>
-              <p className="truncate text-[11px] text-white/65">
-                {session?.user?.email || ''}
-              </p>
-            </div>
-          </Link>
+                <Avatar className="h-9 w-9 border-white/30">
+                  {session.user.avatarUrl && (
+                    <AvatarImage
+                      src={session.user.avatarUrl}
+                      alt={session.user.name || ''}
+                    />
+                  )}
+                  <AvatarFallback
+                    className="text-xs text-white"
+                    style={{
+                      backgroundColor: session.user.partnerColor || '#B91C2B',
+                    }}
+                  >
+                    {getInitials(session.user.name)}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-semibold text-white">
+                    {session.user.name || 'Creator'}
+                  </p>
+                  <p className="truncate text-[11px] text-white/65">
+                    {session.user.email || ''}
+                  </p>
+                </div>
+              </Link>
 
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => signOut({ callbackUrl: '/' })}
-            className="w-full justify-center gap-2 rounded-xl border border-gold/35 bg-white/10 text-xs font-medium text-white shadow-sm backdrop-blur-sm transition-all hover:border-gold/60 hover:bg-burgundy/80 hover:text-white"
-          >
-            <LogOut className="h-3.5 w-3.5 text-gold" />
-            Sign Out
-          </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => signOut({ callbackUrl: '/' })}
+                className="w-full justify-center gap-2 rounded-xl border border-gold/35 bg-white/10 text-xs font-medium text-white shadow-sm backdrop-blur-sm transition-all hover:border-gold/60 hover:bg-burgundy/80 hover:text-white"
+              >
+                <LogOut className="h-3.5 w-3.5 text-gold" />
+                Sign Out
+              </Button>
+            </>
+          ) : (
+            <div className="space-y-2 pt-1">
+              <Link
+                href="/login"
+                onClick={() => setMobileOpen(false)}
+                className="block"
+              >
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-center gap-2 rounded-xl border border-gold/35 bg-white/10 text-xs font-medium text-white shadow-sm backdrop-blur-sm transition-all hover:border-gold/60 hover:bg-white/20 hover:text-white"
+                >
+                  <LogIn className="h-3.5 w-3.5 text-gold" />
+                  Sign In
+                </Button>
+              </Link>
+              <Link
+                href="/signup"
+                onClick={() => setMobileOpen(false)}
+                className="block"
+              >
+                <Button
+                  size="sm"
+                  className="w-full justify-center rounded-xl bg-gold text-xs font-semibold text-burgundy-deep hover:bg-gold-hover shadow-gold"
+                >
+                  Create Free Account
+                </Button>
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </div>
