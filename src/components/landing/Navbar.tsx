@@ -36,6 +36,12 @@ export function Navbar({ transparentOnHero = false }: NavbarProps) {
             Templates
           </Link>
           <Link
+            href="/tree"
+            className="transition-colors hover:text-gold"
+          >
+            Tree
+          </Link>
+          <Link
             href="/#how-it-works"
             className="transition-colors hover:text-gold"
           >
@@ -110,6 +116,13 @@ export function Navbar({ transparentOnHero = false }: NavbarProps) {
               className="rounded-lg px-3 py-2 hover:bg-white/10"
             >
               Templates
+            </Link>
+            <Link
+              href="/tree"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 hover:bg-white/10"
+            >
+              Christmas Tree
             </Link>
             <Link
               href="/#how-it-works"

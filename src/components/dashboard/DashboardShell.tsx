@@ -7,6 +7,7 @@ import { signOut, useSession } from 'next-auth/react';
 import {
   LayoutDashboard,
   Sparkles,
+  TreePine,
   User,
   LogOut,
   LogIn,
@@ -28,6 +29,7 @@ interface DashboardShellProps {
 const NAV_ITEMS = [
   { href: '/dashboard', label: 'Home', icon: LayoutDashboard },
   { href: '/templates', label: 'Templates', icon: Sparkles },
+  { href: '/tree', label: 'Tree', icon: TreePine },
   { href: '/profile', label: 'Profile', icon: User },
 ];
 
@@ -85,7 +87,9 @@ export function DashboardShell({ children, onCreateNew }: DashboardShellProps) {
         <nav className="space-y-1.5">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
-            const active = pathname === item.href;
+            const active =
+              pathname === item.href ||
+              (item.href !== '/dashboard' && pathname.startsWith(`${item.href}/`));
             return (
               <Link
                 key={item.href}
