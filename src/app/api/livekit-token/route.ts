@@ -6,6 +6,7 @@ import { assertCardAccess } from '@/lib/db/cardAccess';
 import {
   createLivekitParticipantToken,
   isLivekitConfigured,
+  isMaskedSecret,
 } from '@/lib/livekit/server';
 
 const tokenRequestSchema = z.object({
@@ -19,6 +20,16 @@ export async function POST(req: Request) {
         {
           error:
             'LiveKit is not configured yet. Add LIVEKIT_API_KEY, LIVEKIT_API_SECRET, and LIVEKIT_URL to .env.local to enable audio & video calls.',
+        },
+        { status: 503 }
+      );
+    }
+
+    if (isMaskedSecret(process.env.LIVEKIT_API_SECRET || '')) {
+      return NextResponse.json(
+        {
+          error:
+            'LIVEKIT_API_SECRET contains masked bullet dots (••••) instead of the real secret. In LiveKit Cloud → Settings → Keys, click "Add New Key" and copy the real API Key and API Secret.',
         },
         { status: 503 }
       );

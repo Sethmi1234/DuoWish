@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { auth } from '@/lib/auth/auth';
 import { connectDB } from '@/lib/db/mongodb';
 import { Card } from '@/lib/db/models/Card';
+import { TreeRoom } from '@/lib/db/models/TreeRoom';
 import { getLiveblocksClient } from '@/lib/liveblocks/server';
 
 export async function POST(req: Request) {
@@ -29,44 +30,50 @@ export async function POST(req: Request) {
     }
 
     const room = typeof body?.room === 'string' ? body.room : '';
-    if (!room.startsWith('card:')) {
+    const isCardRoom = room.startsWith('card:');
+    const isTreeRoom = room.startsWith('tree:');
+    if (!isCardRoom && !isTreeRoom) {
       return NextResponse.json(
         { error: 'Invalid Liveblocks room identifier' },
         { status: 400 }
       );
     }
 
-    const cardId = room.replace('card:', '');
+    const entityId = isCardRoom
+      ? room.replace('card:', '')
+      : room.replace('tree:', '');
     if (
-      !mongoose.Types.ObjectId.isValid(cardId) ||
+      !mongoose.Types.ObjectId.isValid(entityId) ||
       !mongoose.Types.ObjectId.isValid(session.user.id)
     ) {
       return NextResponse.json(
-        { error: 'Forbidden: invalid card or user identifier' },
+        { error: 'Forbidden: invalid room or user identifier' },
         { status: 403 }
       );
     }
 
-    const card = await Card.findById(cardId)
-      .select('ownerId collaboratorIds')
-      .lean();
+    const doc = isCardRoom
+      ? await Card.findById(entityId).select('ownerId collaboratorIds').lean()
+      : await TreeRoom.findById(entityId)
+          .select('ownerId collaboratorIds')
+          .lean();
 
-    if (!card) {
+    if (!doc) {
       return NextResponse.json(
-        { error: 'Forbidden: card not found' },
+        { error: 'Forbidden: room not found' },
         { status: 403 }
       );
     }
 
     const userId = session.user.id;
-    const isOwner = card.ownerId.toString() === userId;
-    const isCollaborator = card.collaboratorIds.some(
+    const isOwner = doc.ownerId.toString() === userId;
+    const isCollaborator = doc.collaboratorIds.some(
       (cid) => cid.toString() === userId
     );
 
     if (!isOwner && !isCollaborator) {
       return NextResponse.json(
-        { error: 'Forbidden: you do not have access to this card room' },
+        { error: 'Forbidden: you do not have access to this room' },
         { status: 403 }
       );
     }

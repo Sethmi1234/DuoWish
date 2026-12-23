@@ -4,5 +4,11 @@ import { authConfig } from '@/lib/auth/auth.config';
 export const { auth: middleware } = NextAuth(authConfig);
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/editor/:path*', '/profile/:path*'],
+  matcher: [
+    '/dashboard/:path*',
+    '/editor/:path*',
+    '/profile/:path*',
+    '/tree',
+    '/tree/room/:path*',
+  ],
 };

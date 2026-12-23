@@ -160,88 +160,78 @@ export function TemplateGalleryView() {
         </div>
       </div>
 
-      {/* Sidebar Categories + Grid */}
-      <div className="grid gap-8 lg:grid-cols-12 items-start">
-        {/* Left Category Sidebar */}
-        <aside className="lg:col-span-3 space-y-5 rounded-2xl border border-gold/25 bg-white/[0.06] p-4 shadow-card backdrop-blur-md">
-          <div className="space-y-1.5">
-            <p className="px-2 text-xs font-semibold uppercase tracking-wider text-gold">
-              Categories
-            </p>
-            <div className="flex flex-nowrap overflow-x-auto lg:flex-col lg:overflow-visible gap-1.5 pb-1 thin-scrollbar">
-              {TEMPLATE_CATEGORIES.map((cat) => {
-                const Icon = CAT_ICONS[cat.id];
-                const active = selectedCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={cn(
-                      'flex shrink-0 whitespace-nowrap items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all text-left',
-                      active
-                        ? 'bg-burgundy text-white shadow-sm ring-1 ring-gold/40'
-                        : 'text-white/75 hover:bg-white/10 hover:text-white'
-                    )}
-                  >
-                    <Icon className="h-4 w-4 shrink-0" />
-                    <span>{cat.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="space-y-2 border-t border-white/15 pt-4">
-            <p className="px-2 text-xs font-semibold uppercase tracking-wider text-gold">
-              Occasions
-            </p>
-            <div className="flex flex-wrap gap-1.5 px-1">
-              {OCCASIONS.map((occ) => (
+      {/* Categories + Occasions Filter Bar */}
+      <div className="rounded-2xl border border-gold/25 bg-white/[0.06] p-4 shadow-card backdrop-blur-md">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-nowrap overflow-x-auto gap-1.5 pb-1 sm:pb-0 thin-scrollbar">
+            {TEMPLATE_CATEGORIES.map((cat) => {
+              const Icon = CAT_ICONS[cat.id];
+              const active = selectedCategory === cat.id;
+              return (
                 <button
-                  key={occ.id}
+                  key={cat.id}
                   type="button"
-                  disabled={!occ.available}
-                  onClick={() => setSelectedOccasion(occ.id)}
+                  onClick={() => setSelectedCategory(cat.id)}
                   className={cn(
-                    'rounded-full px-3 py-1 text-[11px] font-medium transition-colors',
-                    selectedOccasion === occ.id
-                      ? 'bg-gold text-charcoal font-semibold'
-                      : occ.available
-                        ? 'bg-white/10 text-white/80'
-                        : 'bg-white/5 text-white/35 cursor-not-allowed'
+                    'flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all',
+                    active
+                      ? 'bg-burgundy text-white shadow-sm ring-1 ring-gold/45'
+                      : 'bg-white/10 text-white/80 hover:bg-white/20 hover:text-white'
                   )}
                 >
-                  {occ.label}
-                  {!occ.available && ' • Soon'}
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <span>{cat.label}</span>
                 </button>
-              ))}
-            </div>
+              );
+            })}
           </div>
-        </aside>
 
-        {/* Right Template Grid */}
-        <div className="lg:col-span-9">
-          {filtered.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-border bg-white p-12 text-center space-y-3">
-              <p className="font-serif text-2xl text-charcoal">
-                No matching templates found
-              </p>
-              <p className="text-sm text-charcoal-muted">
-                Try clearing your filter or start designing from a blank canvas.
-              </p>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setSearch('');
-                  setSelectedCategory('all');
-                }}
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            {OCCASIONS.map((occ) => (
+              <button
+                key={occ.id}
+                type="button"
+                disabled={!occ.available}
+                onClick={() => setSelectedOccasion(occ.id)}
+                className={cn(
+                  'rounded-full px-3 py-1 text-[11px] font-medium transition-colors',
+                  selectedOccasion === occ.id
+                    ? 'bg-gold text-charcoal font-semibold'
+                    : occ.available
+                      ? 'bg-white/10 text-white/80'
+                      : 'bg-white/5 text-white/35 cursor-not-allowed'
+                )}
               >
-                Reset Filters
-              </Button>
-            </div>
-          ) : (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                {occ.label}
+                {!occ.available && ' • Soon'}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Template Grid */}
+      <div>
+        {filtered.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-border bg-white p-12 text-center space-y-3">
+            <p className="font-serif text-2xl text-charcoal">
+              No matching templates found
+            </p>
+            <p className="text-sm text-charcoal-muted">
+              Try clearing your filter or start designing from a blank canvas.
+            </p>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setSearch('');
+                setSelectedCategory('all');
+              }}
+            >
+              Reset Filters
+            </Button>
+          </div>
+        ) : (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((tpl) => {
                 const elements: CanvasElement[] = tpl.frontElements.map(
                   (el, i) => ({
@@ -315,7 +305,6 @@ export function TemplateGalleryView() {
               })}
             </div>
           )}
-        </div>
       </div>
     </div>
   );
